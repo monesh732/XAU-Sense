@@ -1,0 +1,2 @@
+model,fold,tn,fp,fn,tp,fold_start,fold_end
+sma20_direction,0,15,63,48,74,2023-11-10,2024-08-20

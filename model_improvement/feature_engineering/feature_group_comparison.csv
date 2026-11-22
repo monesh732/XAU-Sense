@@ -1,0 +1,7 @@
+group,n_features,n_rows_with_label,description
+G1_technical,31,1949,Existing 31 technical indicators (TECH_FEATURES)
+G2_technical_momentum,39,1946,"Technical + lagged returns, ROC, multi-day momentum"
+G3_technical_volatility,39,1946,"Technical + volatility changes, ATR extensions"
+G4_technical_candlestick,36,1946,Technical + candlestick geometry features
+G5_technical_external,53,1946,Technical + us10y + external-market interactions
+G6_combined,74,1946,All groups combined (economically justified)

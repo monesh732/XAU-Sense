@@ -1,0 +1,2 @@
+model,fold,tn,fp,fn,tp,fold_start,fold_end
+logreg,2,54,20,89,37,2025-06-02,2026-03-10

@@ -1,0 +1,9 @@
+scenario,cost_per_lot,total_lots,n_trades,gross_pnl,total_costs,net_pnl,strategy
+low,3.0,100.31,249,37071.82,300.93,36770.89,prediction_only
+base,7.0,100.31,249,37071.82,702.17,36369.65,prediction_only
+high,20.0,100.31,249,37071.82,2006.2,35065.62,prediction_only
+extreme,40.0,100.31,249,37071.82,4012.4,33059.42,prediction_only
+low,3.0,62.03,161,6337.93,186.09,6151.84,risk_aware
+base,7.0,62.03,161,6337.93,434.21,5903.72,risk_aware
+high,20.0,62.03,161,6337.93,1240.6,5097.33,risk_aware
+extreme,40.0,62.03,161,6337.93,2481.2,3856.73,risk_aware

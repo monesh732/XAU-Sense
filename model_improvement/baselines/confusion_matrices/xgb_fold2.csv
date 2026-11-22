@@ -1,0 +1,2 @@
+model,fold,tn,fp,fn,tp,fold_start,fold_end
+xgb,2,47,27,75,51,2025-06-02,2026-03-10

@@ -1,0 +1,36 @@
+{
+  "horizon_days": 3,
+  "best_model": "logreg",
+  "feature_count": 31,
+  "n_splits": 3,
+  "split_details": [
+    {
+      "fold": 0,
+      "train_start": "2019-03-12",
+      "train_end": "2022-12-14",
+      "val_start": "2022-12-20",
+      "val_end": "2023-09-20",
+      "test_start": "2023-09-26",
+      "test_end": "2024-06-26"
+    },
+    {
+      "fold": 1,
+      "train_start": "2019-03-12",
+      "train_end": "2023-09-15",
+      "val_start": "2023-09-21",
+      "val_end": "2024-06-21",
+      "test_start": "2024-06-27",
+      "test_end": "2025-03-27"
+    },
+    {
+      "fold": 2,
+      "train_start": "2019-03-12",
+      "train_end": "2024-06-18",
+      "val_start": "2024-06-24",
+      "val_end": "2025-03-24",
+      "test_start": "2025-03-28",
+      "test_end": "2025-12-26"
+    }
+  ],
+  "train_date_range": "2019-03-12 -> 2026-09-23"
+}

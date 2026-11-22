@@ -1,0 +1,42 @@
+{
+  "logreg": {
+    "params": {
+      "C": 0.1,
+      "solver": "lbfgs"
+    },
+    "mean_val_balanced_accuracy": 0.5005928297905049,
+    "std_val_balanced_accuracy": 0.09007926525816995,
+    "n_folds_tried": 3,
+    "n_configs": 21
+  },
+  "rf": {
+    "params": {
+      "bootstrap": true,
+      "class_weight": null,
+      "max_depth": 14,
+      "max_features": "log2",
+      "min_samples_leaf": 5,
+      "n_estimators": 200
+    },
+    "mean_val_balanced_accuracy": 0.5082343547924132,
+    "std_val_balanced_accuracy": 0.06434641942704043,
+    "n_folds_tried": 3,
+    "n_configs": 180
+  },
+  "xgb": {
+    "params": {
+      "colsample_bytree": 0.7,
+      "learning_rate": 0.01,
+      "max_depth": 6,
+      "min_child_weight": 5,
+      "n_estimators": 300,
+      "reg_alpha": 1.0,
+      "reg_lambda": 1.0,
+      "subsample": 1.0
+    },
+    "mean_val_balanced_accuracy": 0.5131957277857869,
+    "std_val_balanced_accuracy": 0.044236315384737844,
+    "n_folds_tried": 3,
+    "n_configs": 240
+  }
+}

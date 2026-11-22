@@ -1,0 +1,81 @@
+{
+  "artifact_version": "v1",
+  "model_version": "v1.0",
+  "feature_experiment": "A",
+  "horizon_days": 3,
+  "feature_count": 31,
+  "features": [
+    "ret_log_1",
+    "ret_pct_1",
+    "ret_log_lag1",
+    "ret_log_lag2",
+    "ret_log_lag3",
+    "ret_log_lag4",
+    "ret_log_lag5",
+    "mom_3",
+    "mom_5",
+    "mom_10",
+    "mom_20",
+    "close_sma5_ratio",
+    "close_sma10_ratio",
+    "close_sma20_ratio",
+    "close_sma50_ratio",
+    "sma5_sma20_ratio",
+    "sma20_sma50_ratio",
+    "rsi_14",
+    "macd",
+    "macd_signal",
+    "macd_hist",
+    "atr_14_pct",
+    "vol_5",
+    "vol_10",
+    "vol_20",
+    "range_pct",
+    "body_pct",
+    "upper_wick_pct",
+    "lower_wick_pct",
+    "tickvol_z20",
+    "dow"
+  ],
+  "training_data_cutoff": "2026-09-23",
+  "training_data_range": "2019-03-12 -> 2026-09-23",
+  "n_training_samples": 1946,
+  "up_rate": 0.5503597122302158,
+  "selection_metric": "val_roc_auc",
+  "best_model": "rf",
+  "risk_config": {
+    "vol_lookback": 20,
+    "vol_horizon_days": 3,
+    "low_quantile": 0.33,
+    "high_quantile": 0.67,
+    "threshold_lo": 0.0076613823582802,
+    "threshold_hi": 0.01027506116822386,
+    "exposure_multipliers": {
+      "LOW": 1.0,
+      "MEDIUM": 0.5,
+      "HIGH": 0.0
+    },
+    "risk_budget_per_trade": 0.01,
+    "max_position_exposure": 0.1,
+    "max_aggregate_exposure": 0.2
+  },
+  "decision_config": {
+    "confidence_threshold": 0.55,
+    "symbol": "XAUUSD",
+    "timeframe": "D1",
+    "holding_horizon_days": 3,
+    "risk_gating_enabled": true,
+    "execution_authorized": false,
+    "max_data_age_hours": 48
+  },
+  "created_utc": "2026-11-21T18:37:49.938373+00:00",
+  "python_version": "3.14.0 (main, Nov 19 2025, 22:43:52) [MSC v.1944 64 bit (AMD64)]",
+  "dataset_hashes": {
+    "features_csv": "61c1d16f5758df8fe4c6d80c98b011de07fe386439d6e8d0a0b656db25f9167b",
+    "model_joblib_source": "a5b94ea1e0a6e435a15796c69c0021c1f81155d7dcbb7f4e0a3a82bcc97f7337"
+  },
+  "file_hashes": {
+    "model.joblib": "e68675a5828217ee24e54c3f61f3f2116d7822726fbaa323b734a56e2b4ad6db",
+    "feature_schema.json": "0d3e646b20f239f4af10d1b0dc71f49c55891fade7edda8e26983fc368effad7"
+  }
+}

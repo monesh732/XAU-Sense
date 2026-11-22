@@ -1,0 +1,68 @@
+# Centralised configuration — AI Gold Trading FYP
+data:
+  h1_csv: data/XAUUSD_H1.csv
+  ext_dir: ext
+  out_dir: out
+  xau_symbol: XAUUSD
+  timeframe: D1
+  horizon_days: 3
+
+features:
+  experiment_a: true
+  experiment_b: true
+  external_availability_hours:
+    dxy: 24
+    vix: 24
+    us10y: 48
+    spx: 24
+    silver: 24
+
+evaluation:
+  init_train_frac: 0.5
+  val_frac: 0.1
+  test_frac: 0.1
+  gap: 3
+  selection_metric: val_roc_auc
+  random_seed: 42
+  confidence_candidates: [0.52, 0.55, 0.60, 0.65]
+  min_val_trades: 10
+
+risk:
+  vol_lookback: 20
+  vol_horizon_days: 3
+  low_quantile: 0.33
+  high_quantile: 0.67
+  exposure_multipliers:
+    LOW: 1.0
+    MEDIUM: 0.5
+    HIGH: 0.0
+  risk_budget_per_trade: 0.01
+  max_position_exposure: 0.10
+  max_aggregate_exposure: 0.20
+  min_lot: 0.01
+  max_lot: 100.0
+  lot_step: 0.01
+  tick_size: 0.01
+  tick_value_per_lot_per_tick: 1.0
+  margin_requirement: 0.05
+
+decision:
+  confidence_threshold: 0.55
+  risk_gating_enabled: true
+  execution_authorized: false
+  max_data_age_hours: 48
+
+backtest:
+  initial_capital: 10000.0
+  cost_scenario: base
+  risk_free_daily: 0.0
+
+mt5:
+  symbol: XAUUSD
+  magic_number: 114025
+  demo_only: true
+  dry_run_default: true
+
+dashboard:
+  port: 8507
+  host: localhost

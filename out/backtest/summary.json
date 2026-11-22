@@ -1,0 +1,52 @@
+{
+  "strategy_comparison": [
+    {
+      "strategy": "prediction_only",
+      "cumulative_return": 3.6369650000000027,
+      "annualized_return": 0.9452207107216397,
+      "sharpe_ratio": 1.175645662672778,
+      "sortino_ratio": 1.3198027304505928,
+      "max_drawdown": 0.870180248985204,
+      "realized_volatility": 1.2399070761110382,
+      "net_return": 3.6369650000000027,
+      "n_trades": 249,
+      "n_buy": 178,
+      "n_sell": 71,
+      "win_rate": 0.570281124497992,
+      "profit_factor": 1.1574266396486423,
+      "avg_trade_return": 0.0029462600319535314,
+      "total_transaction_costs": 702.1700000000001,
+      "signals_rejected_by_risk": 1,
+      "n_hold_signals": 333
+    },
+    {
+      "strategy": "risk_aware",
+      "cumulative_return": 0.5903720000000057,
+      "annualized_return": 0.22291715021771985,
+      "sharpe_ratio": 0.6818459021349769,
+      "sortino_ratio": 0.5859572629780084,
+      "max_drawdown": 0.7724759133186283,
+      "realized_volatility": 0.8555287220051346,
+      "net_return": 0.5903720000000057,
+      "n_trades": 161,
+      "n_buy": 121,
+      "n_sell": 40,
+      "win_rate": 0.5403726708074534,
+      "profit_factor": 1.055696307142721,
+      "avg_trade_return": 0.0019139224316553052,
+      "total_transaction_costs": 434.21000000000004,
+      "signals_rejected_by_risk": 89,
+      "n_hold_signals": 421
+    }
+  ],
+  "risk_thresholds": {
+    "lo": 0.007317545196967756,
+    "hi": 0.010176072123175872
+  },
+  "config": {
+    "initial_capital": 10000.0,
+    "confidence_threshold": 0.55,
+    "cost_scenario": "base",
+    "n_days": 582
+  }
+}

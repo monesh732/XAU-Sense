@@ -1,0 +1,16 @@
+[project]
+name = "fyp-1"
+version = "0.1.0"
+description = "AI-Based Gold Trading Decision-Support System (D1 Three-Day-Ahead Direction Prediction)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scikit-learn>=1.4",
+    "xgboost>=2.0",
+    "scipy>=1.11",
+    "pyyaml>=6.0",
+    "matplotlib>=3.8",
+    "joblib>=1.4",
+]

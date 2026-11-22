@@ -1,0 +1,55 @@
+{
+  "dxy": {
+    "indicator": "dxy",
+    "source": "Yahoo Finance",
+    "ticker": "DX-Y.NYB",
+    "fred_series": null,
+    "start_date": "2019-01-02",
+    "end_date": "2026-09-29",
+    "n_observations": 1948,
+    "retrieval_date": "2026-11-15",
+    "retrieval_method": "yfinance DX-Y.NYB",
+    "license_notes": "Yahoo Finance: personal/non-commercial only",
+    "known_gaps": null
+  },
+  "vix": {
+    "indicator": "vix",
+    "source": "Yahoo Finance / CBOE",
+    "ticker": "^VIX",
+    "fred_series": null,
+    "start_date": "2019-01-02",
+    "end_date": "2026-09-29",
+    "n_observations": 1948,
+    "retrieval_date": "2026-11-15",
+    "retrieval_method": "yfinance ^VIX",
+    "license_notes": "CBOE: free for personal/academic",
+    "known_gaps": null
+  },
+  "spx": {
+    "indicator": "spx",
+    "source": "Yahoo Finance",
+    "ticker": "^GSPC",
+    "fred_series": null,
+    "start_date": "2019-01-02",
+    "end_date": "2026-09-29",
+    "n_observations": 1946,
+    "retrieval_date": "2026-11-15",
+    "retrieval_method": "yfinance ^GSPC",
+    "license_notes": "Yahoo Finance: personal/non-commercial only",
+    "known_gaps": null
+  },
+  "silver": {
+    "indicator": "silver",
+    "source": "Yahoo Finance (COMEX)",
+    "ticker": "SI=F",
+    "fred_series": null,
+    "start_date": "2019-01-02",
+    "end_date": "2026-09-29",
+    "n_observations": 1948,
+    "retrieval_date": "2026-11-15",
+    "retrieval_method": "yfinance SI=F",
+    "license_notes": "Yahoo Finance: personal/non-commercial only",
+    "known_gaps": null
+  },
+  "us10y": null
+}

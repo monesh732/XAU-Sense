@@ -1,0 +1,25 @@
+# model_improvement — Python Dependencies
+
+# Core scientific computing
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+
+# Machine learning
+scikit-learn>=1.3.0
+xgboost>=1.7.0
+
+# Data loading (reuses preprocess.preprocess from the main project)
+# yfinance is used only for us10y fetch (Part 3/Part 7)
+yfinance>=0.2.0
+
+# Visualization (matplotlib only, no seaborn to keep dependencies minimal)
+matplotlib>=3.7.0
+
+# Joblib for model serialization
+joblib>=1.2.0
+
+# Note: The main FYP project (D:/FYP) has its own pyproject.toml and .venv.
+# This requirements.txt is for the model_improvement sub-package only.
+# Install with: pip install -r requirements.txt (from D:/FYP/model_improvement/)
+# Or use the project's existing .venv: D:/FYP/.venv/Scripts/python.exe -m pip install -r requirements.txt
