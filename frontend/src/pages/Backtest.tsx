@@ -62,7 +62,7 @@ export function BacktestPage() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `dexter_trades_${strategy}.csv`);
+    link.setAttribute("download", `xau_sense_trades_${strategy}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
@@ -241,7 +241,7 @@ export function BacktestPage() {
               <tr className="border-b border-subtle">
                 <th className="pb-3 text-caption font-semibold text-surface-500 uppercase">Performance Metric</th>
                 <th className="pb-3 text-caption font-semibold text-surface-500 uppercase text-right">Prediction-Only</th>
-                <th className="pb-3 text-caption font-semibold text-surface-500 uppercase text-right">Risk-Aware (DEXTER)</th>
+                <th className="pb-3 text-caption font-semibold text-surface-500 uppercase text-right">Risk-Aware (XAU SENSE)</th>
                 <th className="pb-3 text-caption font-semibold text-surface-500 uppercase text-right">Observed Impact</th>
               </tr>
             </thead>

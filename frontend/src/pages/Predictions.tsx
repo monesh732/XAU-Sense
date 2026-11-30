@@ -51,7 +51,7 @@ export function PredictionsPage() {
     const encodedUri = encodeURI(csvContent);
     const link = document.createElement("a");
     link.setAttribute("href", encodedUri);
-    link.setAttribute("download", `dexter_predictions_${experiment}_${selectedModel}.csv`);
+    link.setAttribute("download", `xau_sense_predictions_${experiment}_${selectedModel}.csv`);
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

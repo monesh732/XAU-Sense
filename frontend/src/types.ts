@@ -1,5 +1,5 @@
 /**
- * Frontend Type Definitions — DEXTER Financial Intelligence
+ * Frontend Type Definitions — XAU Sense Financial Intelligence
  * ==========================================================
  * TypeScript interfaces mirroring FastAPI backend response schemas
  * and research data models.

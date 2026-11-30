@@ -1,5 +1,5 @@
 /**
- * API Service Client — DEXTER Financial Intelligence Frontend
+ * API Service Client — XAU Sense Financial Intelligence Frontend
  * ============================================================
  * Strongly-typed Axios client communicating with the FastAPI backend.
  * Uses Vite proxy (/api -> backend) for same-origin requests in development.

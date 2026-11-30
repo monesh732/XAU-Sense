@@ -186,7 +186,7 @@ function Sidebar({
                 </svg>
               </div>
               <span className="text-lg font-bold tracking-tight text-gold">
-                DEXTER
+                XAU SENSE
               </span>
             </Link>
           )}
@@ -282,7 +282,7 @@ function Header({
     "/research": "Research & System",
   };
 
-  const currentTitle = pageTitles[location.pathname] || "DEXTER";
+  const currentTitle = pageTitles[location.pathname] || "XAU SENSE";
 
   return (
     <header
