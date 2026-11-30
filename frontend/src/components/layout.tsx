@@ -1,9 +1,8 @@
 import { createContext, useContext, useState, useEffect, useCallback, useRef } from "react";
 import { useLocation, useNavigate, Link } from "react-router-dom";
 import {
-  LayoutDashboard, TrendingUp, Brain, ShieldAlert,
-  BarChart3, LineChart, Sparkles, BookOpen,
-  Menu, ChevronLeft, ChevronRight,
+  LayoutDashboard, TrendingUp, Brain,
+  BarChart3, Sparkles, Menu, ChevronLeft, ChevronRight,
 } from "lucide-react";
 import { api } from "@/api";
 
@@ -96,24 +95,16 @@ const NAV_GROUPS = [
       { path: "/", label: "Overview", icon: LayoutDashboard },
       { path: "/market", label: "Market Analysis", icon: TrendingUp },
       { path: "/predictions", label: "AI Predictions", icon: Brain },
-      { path: "/risk", label: "Risk Management", icon: ShieldAlert },
     ],
   },
   {
     label: "RESEARCH",
     items: [
       { path: "/models", label: "Model Comparison", icon: BarChart3 },
-      { path: "/backtest", label: "Backtesting", icon: LineChart },
       { path: "/xai", label: "Explainable AI", icon: Sparkles },
     ],
   },
-  {
-    label: "SYSTEM",
-    items: [
-      { path: "/research", label: "Research & System", icon: BookOpen },
-    ],
-  },
-] as const;
+]
 
 /* ================================================================
    Connection Indicator

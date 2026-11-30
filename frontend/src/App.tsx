@@ -3,11 +3,8 @@ import { Layout } from "@/components/layout";
 import { DashboardPage } from "@/pages/Dashboard";
 import { MarketAnalysisPage } from "@/pages/MarketAnalysis";
 import { PredictionsPage } from "@/pages/Predictions";
-import { RiskPage } from "@/pages/Risk";
 import { ModelComparisonPage } from "@/pages/ModelComparison";
-import { BacktestPage } from "@/pages/Backtest";
 import { XAIPage } from "@/pages/XAI";
-import { ResearchPage } from "@/pages/Research";
 
 function NotFound() {
   const navigate = useNavigate();
@@ -32,11 +29,8 @@ export default function App() {
           <Route path="/" element={<DashboardPage />} />
           <Route path="/market" element={<MarketAnalysisPage />} />
           <Route path="/predictions" element={<PredictionsPage />} />
-          <Route path="/risk" element={<RiskPage />} />
           <Route path="/models" element={<ModelComparisonPage />} />
-          <Route path="/backtest" element={<BacktestPage />} />
           <Route path="/xai" element={<XAIPage />} />
-          <Route path="/research" element={<ResearchPage />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Layout>

@@ -21,6 +21,10 @@ OUT = ROOT / "out"
 EXT = ROOT / "ext"
 FROZEN = ROOT / "artifacts" / "frozen" / "v1"
 
+# Demo scope: "phase_1" = weeks 1-16 only (Gates 0-2b). Set to "full" for the
+# final review once risk, backtest and MT5 are approved to show.
+DEMO_SCOPE = "phase_1"
+
 st.set_page_config(page_title="Dexter Assistant — AI Gold Trading FYP",
                    page_icon=":chart_with_upwards_trend:",
                    layout="wide")
@@ -79,8 +83,8 @@ def page_overview():
             _kpi("Selected model", "—")
             _kpi("Feature experiment", "—")
     with col4:
-        _kpi("Deployment", "MT5 demo (research-only)")
-        _kpi("Execution", "Dry-run by default")
+        _kpi("Phase", "Phase 1 — Data + Baselines")
+        _kpi("Gate reached", "Gate 2b — Feature experiment")
 
     st.divider()
     st.subheader("Latest completed candle & decision")
@@ -147,7 +151,7 @@ def page_market():
                       template="plotly_dark")
     st.plotly_chart(fig, use_container_width=True)
 
-    st.subheader("Realised volatility (vol_20) — the risk estimator")
+    st.subheader("Realised volatility (vol_20) — technical feature")
     if "vol_20" in df.columns:
         fig2 = go.Figure()
         fig2.add_trace(go.Scatter(x=df["date"], y=df["vol_20"], mode="lines",
@@ -416,9 +420,8 @@ def page_research():
 
     st.subheader("Project gate status")
     man = _load_json(FROZEN / "manifest.json")
-    gates = [("Gate 1 — Data", "VERIFIED"), ("Gate 2 — Models", "VERIFIED"),
-             ("Gate 3 — Risk + Decision + Backtest", "VERIFIED"),
-             ("Gate 4 — Deployment / MT5", "BLOCKED (MT5 not installed)")]
+    gates = [("Gate 1 — Data", "VERIFIED"),
+             ("Gate 2 — Models + Feature experiment", "VERIFIED")]
     for g, s in gates:
         st.write(f"• {g}: **{s}**")
 
@@ -432,12 +435,14 @@ PAGES = {
     "Overview": page_overview,
     "Market analysis": page_market,
     "Model comparison": page_models,
-    "Risk analysis": page_risk,
-    "Backtesting": page_backtest,
     "Explainable AI": page_xai,
-    "MT5 integration": page_mt5,
-    "Research & limitations": page_research,
 }
+
+if DEMO_SCOPE != "phase_1":
+    PAGES["Risk analysis"] = page_risk
+    PAGES["Backtesting"] = page_backtest
+    PAGES["MT5 integration"] = page_mt5
+    PAGES["Research & limitations"] = page_research
 
 
 def main():
