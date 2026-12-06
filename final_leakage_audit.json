@@ -1,0 +1,155 @@
+{
+  "audit_scope": "pre-2026 development data and code/provenance only",
+  "cutoff": "2026-01-01",
+  "target_alignment": {
+    "status": "passed",
+    "sessions": 1755,
+    "horizon": 3,
+    "source": "original bounded broker sessions"
+  },
+  "fold_maturity": [
+    {
+      "fold": 1,
+      "first_score_utc": "2022-08-08T21:00:00+00:00",
+      "last_train_label_utc": "2022-08-05T21:00:00+00:00",
+      "last_scored_label_utc": "2023-04-17T21:00:00+00:00"
+    },
+    {
+      "fold": 2,
+      "first_score_utc": "2023-04-13T21:00:00+00:00",
+      "last_train_label_utc": "2023-04-12T21:00:00+00:00",
+      "last_scored_label_utc": "2023-12-18T22:00:00+00:00"
+    },
+    {
+      "fold": 3,
+      "first_score_utc": "2023-12-14T22:00:00+00:00",
+      "last_train_label_utc": "2023-12-13T22:00:00+00:00",
+      "last_scored_label_utc": "2024-08-22T21:00:00+00:00"
+    },
+    {
+      "fold": 4,
+      "first_score_utc": "2024-08-20T21:00:00+00:00",
+      "last_train_label_utc": "2024-08-19T21:00:00+00:00",
+      "last_scored_label_utc": "2025-02-05T22:00:00+00:00"
+    },
+    {
+      "fold": 5,
+      "first_score_utc": "2025-02-03T22:00:00+00:00",
+      "last_train_label_utc": "2025-01-31T22:00:00+00:00",
+      "last_scored_label_utc": "2025-07-21T21:00:00+00:00"
+    },
+    {
+      "fold": 6,
+      "first_score_utc": "2025-07-17T21:00:00+00:00",
+      "last_train_label_utc": "2025-07-16T21:00:00+00:00",
+      "last_scored_label_utc": "2025-12-31T22:00:00+00:00"
+    }
+  ],
+  "historical_fit_checks": {
+    "inner_trial_evaluations": 1293,
+    "early_stopping_boundaries": 565,
+    "representative_calibration_boundaries": 27
+  },
+  "input_prefix_sha256": {
+    "outputs\\feature_selection\\candidate_features_A.csv": "d9fb9ed7fc4edcc5dd55bee8d803443e9e45dd7c42643c5c4b81a250725094ca",
+    "outputs\\feature_selection\\candidate_features_B.csv": "82addf50910b84f6a4d4f4ff19591205bcd899ead088cb533f5f7cc250652925"
+  },
+  "external_availability": {
+    "dxy": {
+      "n": 1755,
+      "after_close": 0,
+      "mean_release_age_days": 1.1801519468186137,
+      "max_release_age_days": 3.7083333333333335,
+      "availability_basis": {
+        "observation_date_next_ny_day": 1755
+      }
+    },
+    "vix": {
+      "n": 1755,
+      "after_close": 0,
+      "mean_release_age_days": 1.1824311490978159,
+      "max_release_age_days": 3.7083333333333335,
+      "availability_basis": {
+        "observation_date_next_ny_day": 1755
+      }
+    },
+    "us10y": {
+      "n": 1755,
+      "after_close": 0,
+      "mean_release_age_days": 1.212630579297246,
+      "max_release_age_days": 4.708333333333333,
+      "availability_basis": {
+        "vintage_date_next_ny_day": 1755
+      }
+    },
+    "spx": {
+      "n": 1755,
+      "after_close": 0,
+      "mean_release_age_days": 1.1824311490978159,
+      "max_release_age_days": 3.7083333333333335,
+      "availability_basis": {
+        "observation_date_next_ny_day": 1755
+      }
+    },
+    "silver": {
+      "n": 1755,
+      "after_close": 0,
+      "mean_release_age_days": 1.181291547958215,
+      "max_release_age_days": 3.7083333333333335,
+      "availability_basis": {
+        "observation_date_next_ny_day": 1755
+      }
+    }
+  },
+  "feature_parity": {
+    "A": {
+      "n": 1755,
+      "features": 31,
+      "truncated_latest_rows": 3,
+      "max_absolute_difference": 7.105427357601002e-15
+    },
+    "B": {
+      "n": 1755,
+      "features": 45,
+      "truncated_latest_rows": 3,
+      "max_absolute_difference": 1.4210854715202004e-14
+    }
+  },
+  "training_only_scaling_and_selection": {
+    "status": "reviewed",
+    "scaling": "Estimator pipeline fit inside purged training/calibration partitions",
+    "selection": "Fixed SRS schema; earlier rankers fitted on inner train, prior report documents outer selection",
+    "earlier_research_not_new_independent_test": true
+  },
+  "holdout": {
+    "independent_snapshot_opened": false,
+    "independent_snapshot_scored": false,
+    "legacy_2026_independence": "contaminated by documented earlier evaluation and legacy training",
+    "shipped_legacy_cutoff": "2026-09-23",
+    "legacy_model": "rf",
+    "recommendation": "Quarantine prospective sessions strictly after the last documented prior data access; preregister a fixed count, dates, artifact hashes and UTC outcomes before access."
+  },
+  "inference": {
+    "status": "research feature and probability parity passed; legacy deployment not certified",
+    "exact_tie_review": "Research scores UP only above 0.50; inference and decision engine use UP on equality.",
+    "external_age_gate": "Legacy predictor checks gold bar freshness, not each external observation age.",
+    "deployable_artifact_frozen": false
+  },
+  "controlled_selection": {
+    "n_initial": 522,
+    "first_confirmation_close_utc": "2024-08-20T21:00:00+00:00",
+    "selector_last_label_utc": "2024-08-19T21:00:00+00:00"
+  },
+  "versions": {
+    "xgboost": "3.4.1",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "bootstrap": {
+    "draws": 3000,
+    "primary_block_length": 10,
+    "sensitivity_block_length": 20,
+    "seed": 42
+  }
+}

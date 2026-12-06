@@ -1,943 +1,888 @@
-# Graph Report - FYP  (2026-11-21)
+# Graph Report - FYP  (2026-12-06)
 
 ## Corpus Check
-- 80 files · ~100,309 words
+- 190 files · ~199,328 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 133 file(s) not represented in the graph (top: .csv 93, .joblib 26, (none) 13)
-- WARNING: 133 of 284 files seen (47%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
+- Unclassified: 131 file(s) not represented in the graph (top: .csv 111, (none) 15, .example 1)
+- WARNING: 131 of 417 files seen (31%) have no supported extractor and are missing from this graph entirely. It may look complete while representing only part of the codebase.
 
 ## Summary
-- 2362 nodes · 3650 edges · 200 communities (168 shown, 32 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 42 edges (avg confidence: 0.85)
+- 2576 nodes · 5361 edges · 191 communities (160 shown, 31 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 209 edges (avg confidence: 0.91)
 - Token cost: 0 input · 0 output
 
 ## Community Hubs (Navigation)
-- numpy
-- macro_f1_comparison.py
-- robust_validation.py
-- optimize.py
-- baseline_evaluation.py
-- ROC and Inference Monitoring
-- Data Loading
+- pandas
 - preprocess.py
-- Research Integrity Audit
-- Feature Importance
-- Temporal Data Integrity
-- Memory Monitoring
-- Leakage Audit
-- Feature Outliers
-- Evaluation Inventory
-- Feature Correlations
-- Baseline Discrepancies
-- h1_to_d1
-- Landing Page Copy
-- Final Research Report
-- Market Regime Evaluation
-- External Data Downloads
-- Model Improvement Overview
-- evaluate.py
-- Feature Dictionary
-- External Feature Engineering
-- models.py
-- outputs/results/fold_results.csv
-- run_evaluation.py
-- Metrics available in the saved result tables
-- model_evaluation.py
-- 1. Missing Values per Feature
-- Metric definitions
+- bridge.py
+- test_risk.py
+- manifest.json
+- api.ts
+- json
+- memory_monitor.py
+- build_features.py
+- DEXTER: AI-Based Gold Trading Decision-Support System
+- external_data.py
+- regime_analysis/regime_analysis.py
+- test_decision.py
+- baseline_evaluation.py
+- robust_validation.py
+- train_d1.py
+- scripts/feature_selection.py
+- model_robustness.py
+- Backtest.tsx
+- confidence_calibration.py
+- train_experiments.py
+- numpy
+- run_walk_forward_experiment_b
+- Model Freeze Report — AI Gold Trading FYP
+- optimize.py
 - Project Inspection Report — D1 Gold Trading FYP
-- create_charts.py
-- 2. Aggregate Comparison (best model per configuration)
-- D1 Three-Day-Ahead Direction Prediction — Model Evaluation Report
-- Experiment B (External Indicators)
-- Project Inspection — D1 Gold Trading Decision-Support System
-- Feature list (TECH_FEATURES, 31 columns)
-- TestFeatureEngineering
-- feature_validation.py
-- Configs
-- 2.2 Baseline Comparison
-- Graphs
-- Graphs
-- Regime Analysis — D1 Gold Direction Prediction
-- Final Validation Report — D1 Gold Direction Prediction
-- 4. Holm-Bonferroni Multiple-Testing Correction
-- run_walk_forward_experiment_b()
-- Experiment-specific result CSVs
-- Data Quality Audit — D1 Gold Trading Decision-Support System
-- Baseline Analysis — D1 Gold Trading Direction Prediction
-- 1. Aggregate Results (mean ± std across 3 folds)
-- TestOHLCAggregation
-- TestDataDimensions
-- Installation
-- Graphs
-- Graphs
-- Graphs
-- Consolidated performance summary (pooled A + B, n = 1200)
-- 10. Summary Table
-- Pipeline stages
-- Feature Importance (Random Forest, G6 combined)
-- D1 Gold Trading FYP — Model Evaluation & Visualization Module
-- outputs/results/pooled_predictions.joblib
-- Feature files (features_experiment_A.csv, features_experiment_B.csv)
-- 10. Output Files
-- TestPipelineIntegration
-- 1. Data Sources
-- 6. Missing External-Market Observations
-- 1. Feature Groups Constructed
-- E. Data quality
-- Experiment B (Technical + External)
-- What Is Correct
-- Data Quality
-- A. Target correctness
-- Research 1 — Dael, Fares (2026)
-- TestTargetGeneration
-- TestTimestampHandling
-- TestLeakagePrevention
-- Software dependencies
-- Jan–Mar 2026 Price Cluster (the "unusual" cluster)
-- External features (EXT_FEATURES, 14 columns — us10y absent in practice)
-- Controlled Model Optimization Report — D1 Gold Direction Prediction
-- 2. Performance by Regime (best model per regime)
-- Software dependencies
-- Technical Audit Report — D1 Gold Price Direction Prediction System
-- Generalization Analysis — D1 Gold Direction Prediction
-- results/comparison/
-- F. Reported numbers — verified against artifacts
-- Data Preprocessing Pipeline
-- results/metrics/
-- Reports
-- results/confidence/
-- 9. What Is Incorrect / Problematic
-- Walk-forward configuration (evaluate_framework.py / models/train_d1.py)
-- Best Parameters (validation-selected)
-- Feature Group Contribution Summary
-- Tests Performed (6 total, Holm-Bonferroni corrected)
-- results/memory_usage/
-- results/inference_time/
-- Summary Table
-- TestMissingWeekdays
+- run_backtest
+- run_evaluation.py
+- ablation_study.py
+- build_features
+- roc_auc_curves.py
 - inference_time_monitor.py
-- results/confusion_matrices/
-- results/macro_f1/
-- results/roc_auc/
-- Experiment A (aggregate_results_A.csv) — mean across 3 folds
-- Comparison Against Baselines
-- XGBoost Runtime Comparison — CPU vs GPU
-- Regime Definitions — D1 Gold Direction Prediction
-- Accuracy comparison across experiments
-- Pooled confusion matrices for 1,200 observations per model
-- GPU VRAM comparison on CPU
-- Mean CPU inference time per test batch
-- Pooled ROC curves for 1,200 observations per model
-- Pooled reliability diagrams with 10 equal-width probability bins
-- Accuracy comparison across experiments
-- Pooled confusion matrices for 1,200 observations per model
-- GPU VRAM comparison on CPU
-- Mean CPU inference time per test batch
-- Pooled ROC curves for 1,200 observations per model
-- Pooled reliability diagrams with 10 equal-width probability bins
-- Accuracy comparison across experiments
-- Mean prediction confidence across experiments
-- UP-class F1 comparison
-- UP-class precision across experiments
-- UP-class recall across experiments
-- ROC AUC across experiments
-- Pooled confidence distributions across 1,200 held-out observations per model
-- Pooled correctness within confidence bins from confidence_metrics.csv
-- Pooled reliability diagrams with 10 equal-width probability bins
-- Pooled confusion matrices for 1,200 observations per model
-- Mean CPU inference time per test batch
-- Inference throughput on CPU
-- Macro F1 across experiments
-- Logistic Regression macro F1 evaluation
-- Random Forest macro F1 evaluation
-- XGBoost macro F1 evaluation
-- GPU VRAM comparison
-- UP class precision
-- UP class recall
-- Pooled ROC comparison on 1200 observations per model
-- Feature group ablation by balanced accuracy
-- Best configuration balanced accuracy by fold
-- Feature group ablation by ROC AUC
-- Aggregate confusion matrices for seven models
-- Six evaluation metrics across seven models
-- Summary of Comparability
-- Research 4 — Foroutan & Lahmiri (2024)
-- Original versus G6 accuracy
-- Original versus G6 balanced accuracy
-- Original versus G6 Brier score
-- Original versus G6 macro F1
-- Original versus G6 MCC
-- Original versus G6 ROC AUC
-- Logistic Regression process memory
-- Random Forest process memory
-- XGBoost process memory
-- Logistic Regression pooled ROC
-- Random Forest pooled ROC
-- XGBoost pooled ROC
-- 10. What Needs Fixing (Prioritized)
-- SplitInfo
-- Accuracy by fold for seven models
-- Balanced accuracy by fold for seven models
+- model_factory.py
+- AI-Based Gold Trading Decision-Support System (D1 Three-Day-Ahead Direction Prediction)
+- layout.tsx
+- Model Freeze Report — AI Gold Trading FYP
+- engine.py
+- FrozenPredictor
+- compilerOptions
+- D1 Gold Trading FYP — Model Evaluation & Visualization Module
+- csv_prefix
+- app.py
+- FYP Demonstration Guide — AI Gold Trading FYP
+- evaluate.py
+- Model Improvement — D1 Gold Trading Decision-Support System
+- package.json
+- Dashboard.tsx
+- AI-Based Gold Trading Decision-Support System (D1 Three-Day-Ahead Direction Prediction)
+- TestFeatureEngineering
+- predictor.py
+- XAU Sense feature engineering and ablation
+- Research Limitations — AI Gold Trading FYP
+- compilerOptions
 - confusion_metrics.py
+- XAU Sense nested feature selection
+- run_project.py
+- 2. Pages
+- Gate 3 Verification Report — Risk, Decision, Backtesting
+- Model Comparison Report — AI Gold Trading FYP
+- dependencies
+- Appendix C: To Be Determined List
+- Feature Contribution Analysis — D1 Gold Direction Prediction
+- Data Quality Audit — D1 Gold Trading Decision-Support System
+- capture_screenshots.cjs
+- XAU Sense data quality and leakage audit
+- DEXTER Web UI/UX Enhancement & System Verification Report
+- Project Inspection — D1 Gold Trading Decision-Support System
+- Baseline Analysis — D1 Gold Trading Direction Prediction
+- scripts/feature_ablation.py
+- _get_predictor
+- risk
+- HYPERPARAMETER_OPTIMIZATION_REPORT.md
+- models.py
+- test_point_in_time.py
+- 2. Preprocessing and Feature-Engineering Logic
+- Leakage Verification Report — AI Gold Trading FYP
+- 4. System Features
+- block_bootstrap_ci
+- Audit Summary — D1 Gold Trading Decision-Support System
+- 4. Risk Implications
+- Data Source Specification — AI Gold Trading FYP
+- Strategy Backtest Report — AI Gold Trading FYP
+- charts.tsx
+- MT5 Integration Setup — AI Gold Trading FYP
+- Ablation Study Report — AI Gold Trading FYP
+- get
+- argparse
+- Final Verification Report — AI Gold Trading FYP
+- audit_data_quality.py
+- freeze.py
+- Baseline Discrepancy Analysis — 55% vs 61.7% Always-UP
+- Controlled Model Optimization Report — D1 Gold Direction Prediction
+- Final Validation Report — D1 Gold Direction Prediction
+- test_api.py
+- _json_or_error
+- evaluation
+- Gate 2 Verification Report — Prediction Models
+- vite.config.ts
+- XAU_Sense_SRS_v1.1_3bdf2eac.md
+- collect_us10y_vintages.py
+- Selected Feature Set — D1 Gold Direction Prediction
+- Feature Dictionary — D1 Gold Direction Prediction
+- Technical Audit Report — D1 Gold Price Direction Prediction System
+- 1. XAUUSD D1 Data Quality
+- PROJECT_PROGRESS.md — AI Gold Trading FYP
+- config.yaml
+- 2. Overall Description
+- ablation_analysis.py
+- main.py
+- data
+- System Architecture — AI Gold Trading FYP
+- cmd_web
+- Executive Summary
+- Resource Consumption Report
+- fetch_us10y
+- Related Research Comparison — D1 Gold Price Direction Prediction
+- run_improvement.py
+- Generalization Analysis — D1 Gold Direction Prediction
+- Statistical Tests — D1 Gold Direction Prediction
+- SHAP Explainability Report — AI Gold Trading FYP
+- .oxlintrc.json
+- 1. Introduction
+- 5. Other Nonfunctional Requirements
+- Appendix B: Analysis Models
+- Confidence & Calibration Report
+- Baseline Model Comparison — D1 Gold Trading Direction Prediction
+- Feature Correlation Analysis — D1 Gold Direction Prediction
+- Feature Engineering Summary — D1 Gold Direction Prediction
 - Feature Quality Report — D1 Gold Direction Prediction
-- GPU vs CPU (XGBoost, Quadro T2000 4GB VRAM)
-- Balanced accuracy by regime
-- Observations by regime for pooled Logistic Regression folds
-- ROC AUC by regime for three models
-- Original versus G6 on six test metrics
-- Tree model feature importance
-- Fold level metrics across three classifiers
-- Regime performance by balanced accuracy
-- Logistic Regression
-- Random Forest
-- XGBoost
-- Logistic Regression
-- Random Forest
-- XGBoost
-- Logistic Regression
-- Random Forest
-- XGBoost
-- Evaluation and training RSS plots contain no measured bars
-- Fold Structure
-- Regimes Observed in Test Data
-- graphify
-- sys
+- Final Research Report — D1 Gold Trading Decision-Support System
+- 12. Original vs Improved Comparison
+- XGBoost Runtime Comparison — CPU vs GPU
+- Regime Analysis Summary — D1 Gold Direction Prediction
+- evaluate.py
+- TestMissingWeekdays
+- decision
+- features
+- mt5
+- scripts
+- 6. Other Requirements
+- Classification Metrics Report
+- Inference Time Report
+- 5. Model Implementations
+- 6. Hyperparameter Optimization (Part 4)
+- Regime Definitions — D1 Gold Direction Prediction
+- exposure_multipliers
+- React + TypeScript + Vite
+- 4.3 Technical Feature Generation and Feature Experiments
+- 4.4 Three-Day Direction Prediction and Model Selection
+- 4.5 Volatility Risk Estimation
+- 4.6 Risk-Aware Trading Decision Engine
+- 4.7 Walk-Forward Backtesting and Strategy Evaluation
+- 4.9 Frozen Inference and MT5 Demo Integration
+- Confusion Matrix Report
+- 7. Evaluation and Visualization Modules
+- 10. Market-Regime Analysis (Part 7)
+- 11. Explainability (Part 8)
+- 3. Audit Findings (Part 1)
+- 5. Feature-Engineering Experiments (Part 3)
+- 8. Walk-Forward Validation (Part 6)
+- data_cost_sensitivity
+- data_equity
+- data_external
+- data_fold_details
+- data_fresh_holdout
+- data_indicators
+- data_ohlc
+- data_predictions
+- data_risk_state
+- data_trades
+- tsconfig.json
+- 14. Final Conclusion
+- 2. Existing Model Performance (Original Pipeline)
+- 4. Data and Target Verification (Parts 1-2)
+- 7. Ablation Experiments (Part 5)
+- 9. Statistical Significance (Part 6)
+- AGENTS.md
+- autoprefixer@^10.7.0
+- lightweight-charts
+- tailwind-merge@^3.7.1
+- @tailwindcss/postcss@^4.3.5
 - fyp-1
 
 ## God Nodes (most connected - your core abstractions)
-1. `2. Extreme Values (|z| > 4)` - 63 edges
-2. `Final Research Report — D1 Gold Trading Decision-Support System` - 49 edges
-3. `D1 Three-Day-Ahead Direction Prediction — Model Evaluation Report` - 33 edges
-4. `QuantGold AI · D1 Gold Direction Decision Support System` - 32 edges
-5. `Metrics available in the saved result tables` - 32 edges
-6. `Available` - 28 edges
-7. `prepare_data()` - 27 edges
-8. `purged_walk_forward_splits()` - 27 edges
-9. `Project Inspection — D1 Gold Trading Decision-Support System` - 27 edges
-10. `1. Missing Values per Feature` - 25 edges
+1. `build_features()` - 37 edges
+2. `load_h1()` - 32 edges
+3. `add_external()` - 32 edges
+4. `h1_to_d1()` - 29 edges
+5. `mature_before()` - 29 edges
+6. `prepare_data()` - 27 edges
+7. `purged_walk_forward_splits()` - 27 edges
+8. `RiskConfig` - 26 edges
+9. `RiskEngine` - 26 edges
+10. `leakage_checks()` - 26 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `compare_experiments()` --uses--> `EvaluationResult`  [INFERRED]
-  preprocess/experiment_b.py → models/evaluate.py
-- `run_walk_forward_experiment_b()` --uses--> `EvaluationResult`  [INFERRED]
-  preprocess/experiment_b.py → models/evaluate.py
-- `prepare_latest_features()` --calls--> `build_features()`  [INFERRED]
-  predict_d1.py → preprocess/preprocess.py
-- `prepare_latest_features()` --calls--> `h1_to_d1()`  [INFERRED]
-  predict_d1.py → preprocess/preprocess.py
-- `prepare_latest_features()` --calls--> `load_h1()`  [INFERRED]
-  predict_d1.py → preprocess/preprocess.py
+- `Architecture and research contract` --references--> `FrozenPredictor`  [INFERRED]
+  MODEL_ACCURACY_AUDIT.md → inference/predictor.py
+- `Issues ranked by severity and expected impact` --references--> `FrozenPredictor`  [INFERRED]
+  MODEL_ACCURACY_AUDIT.md → inference/predictor.py
+- `13. API Documentation with Real Endpoints` --references--> `InferenceResponse`  [INFERRED]
+  README.md → inference/schemas.py
+- `4. Daily Candle Construction` --references--> `h1_to_d1()`  [INFERRED]
+  model_improvement/audit/data_quality_audit.md → preprocess/preprocess.py
+- `3. Duplicate Timestamps` --references--> `load_h1()`  [INFERRED]
+  model_improvement/audit/data_quality_audit.md → preprocess/preprocess.py
 
 ## Import Cycles
 - None detected.
 
-## Hyperedges (group relationships)
-- **External Indicators Experiment B** — experiment_b_verification_report_experiment_b, experiment_b_verification_report_dxy, experiment_b_verification_report_vix, experiment_b_verification_report_spx, experiment_b_verification_report_silver, experiment_b_verification_report_us10y [EXTRACTED 0.95]
+## Communities (191 total, 31 thin omitted)
 
-## Communities (200 total, 32 thin omitted)
+### Community 0 - "pandas"
+Cohesion: 0.08
+Nodes (15): prepare_data(), main(), main(), aggregate(), run_experiment(), save_fold_results(), build_ablation_X(), main() (+7 more)
 
-### Community 0 - "numpy"
-Cohesion: 0.18
-Nodes (21): as_arrays(), brier_score(), build_metric_row(), build_metrics_df(), collect_split(), confidence_bin_indices(), confidence_bin_stats(), confidence_scores() (+13 more)
+### Community 1 - "preprocess.py"
+Cohesion: 0.08
+Nodes (21): Implementation, Layer 1 — Data Collection, Pipeline stages, prepare_experiment_b_data(), h1_to_d1(), load_external_csv(), load_external_directory(), load_h1() (+13 more)
 
-### Community 1 - "macro_f1_comparison.py"
-Cohesion: 0.23
-Nodes (16): _annotate_bars(), as_arrays(), build_summary(), collect_split(), collect_truth(), compute_metrics(), _grouped_comparison(), load_predictions() (+8 more)
-
-### Community 2 - "robust_validation.py"
-Cohesion: 0.16
-Nodes (13): _balanced_acc_pooled(), evaluate_fold_robust(), _fmt_p(), _fmt_val(), load_selected_features(), main(), _roc_auc(), run_statistical_tests() (+5 more)
-
-### Community 4 - "optimize.py"
-Cohesion: 0.13
-Nodes (12): evaluate_config_on_val(), load_feature_sets(), main(), make_xgb_pipeline(), measure_runtime(), optimize_model(), random_search_configs(), run_optimization() (+4 more)
-
-### Community 5 - "baseline_evaluation.py"
-Cohesion: 0.12
-Nodes (14): baseline_always_down(), baseline_always_up(), baseline_momentum_3d(), baseline_sma20_direction(), compute_metrics(), _create_visualizations(), evaluate_ml_model(), generate_splits() (+6 more)
-
-### Community 6 - "ROC and Inference Monitoring"
-Cohesion: 0.19
-Nodes (15): as_arrays(), compute_curves(), cross_check_fold_results(), _draw_roc(), ensure_probabilities(), load_experiment_features(), load_predictions(), main() (+7 more)
-
-### Community 7 - "Data Loading"
+### Community 2 - "bridge.py"
 Cohesion: 0.09
-Nodes (16): main(), regime_for_fold(), prepare_data(), run_baselines(), main(), main(), aggregate(), make_splits() (+8 more)
+Nodes (27): Acceptance Criteria, Bridge (`mt5/bridge.py`), Expert Advisor (`mt5/GoldRiskAwareEA.mq5`), FastAPI service (`api/main.py`), Frozen artifact (`artifacts/frozen/v1/`), Frozen inference (`inference/predictor.py`), Gate 4 Verification Report — Deployment & MT5 Integration, Layer 7 — Freeze & Deployment (+19 more)
 
-### Community 8 - "preprocess.py"
-Cohesion: 0.11
-Nodes (19): assign_risk_state(), atr(), build_features(), fit_risk_thresholds(), h1_to_d1(), leakage_checks(), load_external_csv(), load_h1() (+11 more)
+### Community 3 - "test_risk.py"
+Cohesion: 0.10
+Nodes (29): Implemented, Layer 4 — Risk Estimation, annualize_vol(), assign_risk_state(), exposure_multiplier(), log_returns(), PositionSizeResult, RiskAssessment (+21 more)
 
-### Community 9 - "Research Integrity Audit"
-Cohesion: 0.04
-Nodes (48): 1. What Is Correct, 2. What Is Incorrect / Problematic, 3. What Needs Fixing (Prioritized), 4. Issues That Could Explain Low Performance, 5. Research Integrity Compliance, 6. Prioritized Action Plan for Part 2, 7. Deliverables Created, 8. Bottom Line (+40 more)
-
-### Community 10 - "Feature Importance"
+### Community 4 - "manifest.json"
 Cohesion: 0.05
-Nodes (47): 1. Feature Group Definitions, 2. Aggregate Results by Model × Feature Group, 3. Best Feature Group per Model (by balanced accuracy), 4. Feature Group Contribution Analysis, 5. Feature Importance (tree-based models), 6. Consistency Across Folds, 7. Multiple Comparisons Disclosure, A_technical_only (+39 more)
+Nodes (42): artifact_version, best_model, created_utc, dataset_hashes, features_csv, model_joblib_source, decision_config, confidence_threshold (+34 more)
 
-### Community 11 - "Temporal Data Integrity"
-Cohesion: 0.06
-Nodes (38): 1. Target Definition in Code, 2. Features Use Only Information Available at or Before Time t, 3. Signal Generated After Candle t Closes, 4. Entry at Next Daily Open, Exit at Close of t+3, 5. No Future Information in the Feature Set, 6. Prediction Horizon Not Changed, 7. Data Integrity Summary, 8. Conclusion (+30 more)
+### Community 5 - "api.ts"
+Cohesion: 0.09
+Nodes (19): ApiService, AblationResult, BacktestSummary, CostSensitivityRow, DailyAccount, EquityPoint, FeatureImportanceRow, FoldDetail (+11 more)
 
-### Community 12 - "Memory Monitoring"
+### Community 6 - "json"
+Cohesion: 0.12
+Nodes (24): bootstrap(), calibrate(), fit_predict(), labels(), run(), compute(), scores(), study_job() (+16 more)
+
+### Community 7 - "memory_monitor.py"
 Cohesion: 0.09
 Nodes (19): aggregate_rows(), build_splits(), collect_records(), gpu_label_for(), GpuContext, load_experiment(), main(), _mean() (+11 more)
 
-### Community 13 - "Leakage Audit"
-Cohesion: 0.06
-Nodes (35): 10. Label Definition Verification, 11. Residual Caveats, 12. Conclusion, 1. Overlapping Target Windows (Inherent to the Approved Horizon), 2. Walk-Forward Split Design and Purge Gap, 4. Global Imputation Before Splitting, 5. Feature Selection Using Test Data, 6. Threshold Selection Using Test Data (+27 more)
-
-### Community 14 - "Feature Outliers"
-Cohesion: 0.05
-Nodes (39): 2. Extreme Values (|z| > 4), atr_14_pct, body_pct, close_sma10_ratio, close_sma20_ratio, close_sma50_ratio, close_sma5_ratio, daily_range_pct (+31 more)
-
-### Community 15 - "Evaluation Inventory"
-Cohesion: 0.07
-Nodes (38): A-vs-B comparisons, Aggregate metrics, aggregate_results_A.csv, aggregate_results_B.csv, Available, c. Existing evaluation scripts and metrics, Existing narrative report, experiment_A_config.json (+30 more)
-
-### Community 16 - "Feature Correlations"
-Cohesion: 0.07
-Nodes (37): 1. Highly Correlated Feature Pairs (|r| > 0.90), 2. Top 20 Features by |Correlation with Target|, 3. Correlation Distribution, 4. Redundancy Recommendations, atr_14_pct, atr_14_pct_chg5, close_sma10_ratio, close_sma20_ratio (+29 more)
-
-### Community 17 - "Baseline Discrepancies"
-Cohesion: 0.06
-Nodes (33): 1. The Two Figures in Question, 2. Label Distribution in the Complete Dataset, 3. Label Distribution in Each Chronological Split, 4. Label Distribution in Every Walk-Forward Fold (Test Only), 5. Whether the Baseline Was Calculated on the Same Test Observations as the Models, 6. Experiment A vs B Observation Counts, 7. Root Cause of the Discrepancy, 8. Is This a Problem? (+25 more)
-
-### Community 18 - "h1_to_d1"
-Cohesion: 0.36
-Nodes (4): build_d1(), fetch_us10y(), _fetch(), load_external()
-
-### Community 19 - "Landing Page Copy"
-Cohesion: 0.06
-Nodes (33): Built for empirical reliability, Custom 404 handler, Decent Work & Economic Growth, Department of Computer Science, Financial markets punish naive machine learning models. We engineer leak free signals built for institutional discipline., Frequently asked questions, GPU VRAM footprint & inference throughput, Indicator parameters (+25 more)
-
-### Community 20 - "Final Research Report"
-Cohesion: 0.06
-Nodes (32): 10. Market-Regime Analysis (Part 7), 11. Explainability (Part 8), 12. Original vs Improved Comparison, 13. Limitations, 14. Final Conclusion, 1. Executive Summary, 2. Existing Model Performance (Original Pipeline), 3. Audit Findings (Part 1) (+24 more)
-
-### Community 21 - "Market Regime Evaluation"
-Cohesion: 0.06
-Nodes (25): _create_graphs(), evaluate_config_on_feature_group(), load_engineered_features(), main(), run_ablation(), save_outputs(), _write_contribution_analysis(), _write_rf_importance() (+17 more)
-
-### Community 22 - "External Data Downloads"
-Cohesion: 0.12
-Nodes (13): build_external_features(), check_external_coverage(), download_all_external(), download_dxy(), _download_fred(), download_silver(), download_spx(), download_us10y() (+5 more)
-
-### Community 23 - "Model Improvement Overview"
-Cohesion: 0.06
-Nodes (33): ablation/, audit/, baselines/, Contact, Dependencies, Directory, Directory Structure, feature_engineering/ (+25 more)
-
-### Community 24 - "evaluate.py"
-Cohesion: 0.09
-Nodes (12): EvaluationResult, _balanced_acc(), balanced_accuracy_score(), block_bootstrap_ci(), compute_baseline_metrics(), diebold_mariano_test(), evaluate_predictions(), EvaluationResult (+4 more)
-
-### Community 25 - "Feature Dictionary"
-Cohesion: 0.07
-Nodes (29): atr_14_pct, body_to_range, close_loc, close_sma5/10/20/50_ratio, daily_range_pct, dow, Feature Dictionary — D1 Gold Direction Prediction, G1 — Existing Technical Indicators (31 features) (+21 more)
-
-### Community 27 - "External Feature Engineering"
+### Community 8 - "build_features.py"
 Cohesion: 0.10
 Nodes (16): build_group1_technical(), build_group2_momentum(), build_group3_volatility(), build_group4_candlestick(), build_group5_external(), build_group6_combined(), _group_description(), run_feature_engineering() (+8 more)
 
-### Community 28 - "models.py"
-Cohesion: 0.05
-Nodes (28): 3. Global Scaling Before Splitting, SimpleImputer, SimpleImputer(median), make_logreg(), make_logreg_original(), make_rf(), make_rf_original(), make_xgb() (+20 more)
+### Community 9 - "DEXTER: AI-Based Gold Trading Decision-Support System"
+Cohesion: 0.06
+Nodes (36): 10. Frontend Setup, 11. Environment Variable Configuration, 12. Instructions to Run Frontend & Backend, 13. API Documentation with Real Endpoints, 14. Machine Learning Model Overview, 15. Screenshots Section, 16. Usage Instructions, 17. Testing & Troubleshooting (+28 more)
 
-### Community 30 - "outputs/results/fold_results.csv"
+### Community 10 - "external_data.py"
+Cohesion: 0.12
+Nodes (13): build_external_features(), check_external_coverage(), download_all_external(), download_dxy(), _download_fred(), download_silver(), download_spx(), download_us10y() (+5 more)
+
+### Community 11 - "regime_analysis/regime_analysis.py"
 Cohesion: 0.09
-Nodes (26): Confidence/reliability bins, fn, fp, Macro-F1 column, Missing artifact, Missing / requires derivation (no retraining required), n_train, n_val (+18 more)
+Nodes (16): _collect_thresholds(), _create_graphs(), evaluate_fold_with_regimes(), load_selected_features(), main(), row_train_val_period(), run_regime_analysis(), save_outputs() (+8 more)
 
-### Community 31 - "run_evaluation.py"
+### Community 12 - "test_decision.py"
+Cohesion: 0.15
+Nodes (19): DecisionEngine, DecisionOutput, Reason, Layer 5 — Decision Engine, _decide(), test_buy_in_low_risk(), test_buy_in_medium_risk(), test_confidence_threshold_boundary() (+11 more)
+
+### Community 13 - "baseline_evaluation.py"
+Cohesion: 0.06
+Nodes (29): 10. Label Definition Verification, 11. Residual Caveats, 12. Conclusion, 1. Overlapping Target Windows (Inherent to the Approved Horizon), 2. Walk-Forward Split Design and Purge Gap, 3. Global Scaling Before Splitting, 4. Global Imputation Before Splitting, 5. Feature Selection Using Test Data (+21 more)
+
+### Community 14 - "robust_validation.py"
+Cohesion: 0.08
+Nodes (28): main(), regime_for_fold(), 6. Threshold Selection Using Test Data, run_baselines(), baseline_predictions(), block_bootstrap_ci(), compute_metrics(), evaluate_fold() (+20 more)
+
+### Community 15 - "train_d1.py"
+Cohesion: 0.13
+Nodes (14): assign_risk_state(), fit_risk_thresholds(), block_bootstrap_mean(), compute_metrics(), diebold_mariano(), evaluate_by_risk_regime(), load_features(), main() (+6 more)
+
+### Community 16 - "scripts/feature_selection.py"
+Cohesion: 0.08
+Nodes (34): experiment_columns(), rank_technical(), schema_fingerprint(), screen_technical(), validate_selected_schema(), metric_fields(), annotate_srs_importance(), candidate_recipes() (+26 more)
+
+### Community 17 - "model_robustness.py"
+Cohesion: 0.26
+Nodes (11): partition(), crosscheck_history(), metric(), model_fit(), plots(), run(), statistics(), stress_specs() (+3 more)
+
+### Community 18 - "Backtest.tsx"
+Cohesion: 0.28
+Nodes (15): api, DataTable(), ErrorState(), MetricCard(), PageHeader(), PageSkeleton(), SectionCard(), Tabs() (+7 more)
+
+### Community 19 - "confidence_calibration.py"
 Cohesion: 0.18
+Nodes (21): as_arrays(), brier_score(), build_metric_row(), build_metrics_df(), collect_split(), confidence_bin_indices(), confidence_bin_stats(), confidence_scores() (+13 more)
+
+### Community 20 - "train_experiments.py"
+Cohesion: 0.13
+Nodes (17): _binary_clf_metrics(), calibration_splits(), fit_model(), main(), prepare_features(), refit_on_all(), require_matched_dates(), run_walk_forward() (+9 more)
+
+### Community 21 - "numpy"
+Cohesion: 0.23
+Nodes (16): _annotate_bars(), as_arrays(), build_summary(), collect_split(), collect_truth(), compute_metrics(), _grouped_comparison(), load_predictions() (+8 more)
+
+### Community 22 - "run_walk_forward_experiment_b"
+Cohesion: 0.21
+Nodes (6): get_all_models(), compare_experiments(), load_experiment_a_results(), main(), refit_final_models(), run_walk_forward_experiment_b()
+
+### Community 23 - "Model Freeze Report — AI Gold Trading FYP"
+Cohesion: 0.14
+Nodes (14): Architecture and research contract, Baseline protocol, Dataset, labels and features, External alignment, Findings, Issues ranked by severity and expected impact, Measured results, Priority for the next phase (+6 more)
+
+### Community 24 - "optimize.py"
+Cohesion: 0.13
+Nodes (11): evaluate_config_on_val(), load_feature_sets(), main(), make_xgb_pipeline(), measure_runtime(), optimize_model(), random_search_configs(), run_optimization() (+3 more)
+
+### Community 25 - "Project Inspection Report — D1 Gold Trading FYP"
+Cohesion: 0.08
+Nodes (24): a. Saved trained models found, Available, b. Saved test predictions and actual test labels, c. Existing evaluation scripts and metrics, Configs, d. Existing walk-forward test splits, e. Model probability outputs, Experiment A — `outputs/experiment_A/models/` (+16 more)
+
+### Community 26 - "run_backtest"
+Cohesion: 0.36
+Nodes (10): run_backtest(), DecisionConfig, _df(), _engine(), test_backtest_costs_deducted(), test_backtest_executes_and_records_trades(), test_backtest_holds_when_risk_blocks(), test_backtest_metrics_keys() (+2 more)
+
+### Community 27 - "run_evaluation.py"
+Cohesion: 0.20
 Nodes (16): _fmt(), generate_classification_metrics_report(), generate_confidence_calibration_report(), generate_confusion_matrix_report(), generate_inference_time_report(), generate_model_evaluation_report(), generate_reports(), generate_resource_consumption_report() (+8 more)
 
-### Community 32 - "Metrics available in the saved result tables"
-Cohesion: 0.08
-Nodes (25): acc_ci_lo/hi, accuracy, always_down_accuracy, always_up_accuracy, auc_ci_lo/hi, bal_acc_ci_lo/hi, balanced_accuracy, brier_score (+17 more)
-
-### Community 33 - "model_evaluation.py"
+### Community 28 - "ablation_study.py"
 Cohesion: 0.12
-Nodes (9): baseline_predictions(), block_bootstrap_ci(), evaluate_fold(), FoldResult, holm_correction(), mcnemar_test(), _pt_test(), select_params() (+1 more)
+Nodes (13): _create_graphs(), evaluate_config_on_feature_group(), load_engineered_features(), main(), run_ablation(), save_outputs(), _write_contribution_analysis(), _write_rf_importance() (+5 more)
 
-### Community 34 - "1. Missing Values per Feature"
+### Community 29 - "build_features"
 Cohesion: 0.08
-Nodes (25): 1. Missing Values per Feature, atr_14_pct_chg1, atr_14_pct_chg5, mom_log_10, mom_log_20, mom_log_3, mom_log_5, ret1_x_dxy_ret1 (+17 more)
+Nodes (20): 1. Feature-Level Leakage Checks, Label Alignment, No Future Columns in Features, Truncation Invariance, 8. Any Use of Future External-Market Observations, 3. Target-Label Generation, 1. Target Definition in Code, 2. Features Use Only Information Available at or Before Time t (+12 more)
 
-### Community 35 - "Metric definitions"
-Cohesion: 0.09
-Nodes (24): Accuracy, Brier score, Confidence score, ECE, F1 (UP), fold_results.csv, Important cautions, Macro F1 (+16 more)
-
-### Community 36 - "Project Inspection Report — D1 Gold Trading FYP"
-Cohesion: 0.10
-Nodes (24): a. Saved trained models found, b. Saved test predictions and actual test labels, d. Existing walk-forward test splits, evaluate_framework, Experiment A — outputs/experiment_A/models/, Experiment B — outputs/experiment_B/models/, f. Existing Experiment A and Experiment B results, fold (+16 more)
-
-### Community 37 - "create_charts.py"
-Cohesion: 0.14
-Nodes (11): load_ablation_results(), load_optimization_results(), load_regime_performance(), load_walk_forward_results(), main(), plot_all_comparison(), plot_feature_importance(), plot_fold_level_performance() (+3 more)
-
-### Community 38 - "2. Aggregate Comparison (best model per configuration)"
-Cohesion: 0.09
-Nodes (22): 1. Recommendation, 2. Aggregate Comparison (best model per configuration), 3. Per-Model Best Feature Group, 4. External-Market Features, 5. Feature Group Contribution Summary, 6. Research Integrity Notes, A_technical_only, B_technical_momentum (+14 more)
-
-### Community 39 - "D1 Three-Day-Ahead Direction Prediction — Model Evaluation Report"
-Cohesion: 0.09
-Nodes (22): outputs/results/model_evaluation_report.md, 1.1 Dataset, 1.2 Experiments, 1.3 Walk-Forward Validation Methodology, 1.4 Models Evaluated, 1.5 GPU Configuration, 1. Overview, 2.1 Aggregate Metrics by Experiment and Model (+14 more)
-
-### Community 40 - "Experiment B (External Indicators)"
-Cohesion: 0.13
-Nodes (20): Experiment B Artifacts, H1 to D1 Resampling (MT5 NY-Close), Experiment B Verification Report, DXY (US Dollar Index), Experiment A (Technical-Only), Experiment B (External Indicators), FRED API (St. Louis Fed), Leakage Prevention (+12 more)
-
-### Community 41 - "Project Inspection — D1 Gold Trading Decision-Support System"
-Cohesion: 0.11
-Nodes (19): 11. Issues That Could Explain Low Performance, 12. Prioritized Action Plan for Part 2, 1. Repository Layout, 2. Preprocessing and Feature-Engineering Logic, 4. Train/Validation/Test Splitting, 5. Model Implementations, 6. Existing Experiment Results, 7. Evaluation and Visualization Modules (+11 more)
-
-### Community 42 - "Feature list (TECH_FEATURES, 31 columns)"
-Cohesion: 0.10
-Nodes (20): atr_14_pct, body_pct, close_sma5/10/20/50_ratio, dow, Feature list (TECH_FEATURES, 31 columns), lower_wick_pct, macd, macd_hist (+12 more)
-
-### Community 45 - "feature_validation.py"
-Cohesion: 0.16
-Nodes (7): advanced_feature_columns(), compute_advanced_features(), build_full_features(), feature_columns(), label_definition_check(), run_truncation_test(), add_external()
-
-### Community 46 - "Configs"
-Cohesion: 0.12
-Nodes (16): Configs, data/XAUUSD_H1.csv, date_range, ext_features, features_file, h1_file, horizon_days, init_train (+8 more)
-
-### Community 47 - "2.2 Baseline Comparison"
-Cohesion: 0.22
-Nodes (16): 2.2 Baseline Comparison, 4. Per-Fold Results, 5.1 Training Time Comparison, 5.2 Prediction Time Comparison, 5.3 Performance Consistency, 6. Training Time Comparison (All Models), 7.3 Block Bootstrap Confidence Intervals (95%), A (+8 more)
-
-### Community 48 - "Graphs"
-Cohesion: 0.13
-Nodes (15): A, B, Calibration method, Confidence & calibration metrics, Confidence & Calibration Report, Confidence is not accuracy, experiment, Graphs (+7 more)
-
-### Community 49 - "Graphs"
-Cohesion: 0.13
-Nodes (15): A, B, CPU RAM (process RSS, MB), experiment, GPU VRAM, Graphs, Hardware, Limitations (+7 more)
-
-### Community 50 - "Regime Analysis — D1 Gold Direction Prediction"
-Cohesion: 0.13
-Nodes (15): 1. Regime Definitions, 2. Performance by Regime (aggregate across 3 folds), 3. Regime Contribution Analysis, 4. Risk Implications, Causal claim disclaimer, Do high-volatility conditions produce more false signals?, Does high volatility correspond to lower predictive performance?, Greater uncertainty in HIGH volatility? (+7 more)
-
-### Community 51 - "Final Validation Report — D1 Gold Direction Prediction"
-Cohesion: 0.13
-Nodes (15): 1. Methodology, 2. Aggregate Results (mean ± std across 3 folds), 3. Statistical Significance, 4. Performance Stability, 5. Final Verdict, 6. Recommendation, 7. Research Integrity Compliance, Block-bootstrap CIs (+7 more)
-
-### Community 52 - "4. Holm-Bonferroni Multiple-Testing Correction"
+### Community 30 - "roc_auc_curves.py"
 Cohesion: 0.19
-Nodes (15): 1. McNemar's Test vs Always-UP Baseline (per fold), 2. Pesaran-Timmermann Test vs Always-UP Baseline (per fold), 3. Combined Evidence (Fisher's method across folds), 4. Holm-Bonferroni Multiple-Testing Correction, 5. Interpretation, logreg, logreg_mcnemar, logreg_pt (+7 more)
+Nodes (15): as_arrays(), compute_curves(), cross_check_fold_results(), _draw_roc(), ensure_probabilities(), load_experiment_features(), load_predictions(), main() (+7 more)
 
-### Community 53 - "run_walk_forward_experiment_b()"
-Cohesion: 0.11
-Nodes (12): get_all_models(), load_model(), main(), predict(), prepare_latest_features(), compare_experiments(), load_experiment_a_results(), main() (+4 more)
-
-### Community 54 - "Experiment-specific result CSVs"
+### Community 31 - "inference_time_monitor.py"
 Cohesion: 0.15
-Nodes (14): Experiment-specific result CSVs, features, model, n_negative, n_positive, n_samples, outputs/experiment_A/results/experiment_A_results.csv, outputs/experiment_B/results/experiment_B_results.csv (+6 more)
-
-### Community 55 - "Data Quality Audit — D1 Gold Trading Decision-Support System"
-Cohesion: 0.15
-Nodes (13): 11. Conclusion, 2. Missing Values, 3. Duplicate Timestamps, 4. Daily Candle Construction, 5. Timezone Handling, 7. Forward Filling Beyond Legitimate Availability, 8. Extreme Price Movements, add_external (+5 more)
-
-### Community 56 - "Baseline Analysis — D1 Gold Trading Direction Prediction"
-Cohesion: 0.14
-Nodes (14): 1. Reference Baseline Recommendation, 2. Baseline Performance Summary, 3. ML Model Performance Summary, 4. Key Findings, 5. Research Integrity Notes, always_down, always_up, Baseline Analysis — D1 Gold Trading Direction Prediction (+6 more)
-
-### Community 57 - "1. Aggregate Results (mean ± std across 3 folds)"
-Cohesion: 0.14
-Nodes (14): 1. Aggregate Results (mean ± std across 3 folds), 2. Best Model by Metric, 3. Does Any ML Model Beat the Simple Baselines?, 4. Per-Fold Details, always_down, always_up, Baseline Model Comparison — D1 Gold Trading Direction Prediction, confusion_matrices/ (+6 more)
-
-### Community 60 - "Installation"
-Cohesion: 0.17
-Nodes (13): Hardware monitoring, Installation, joblib, matplotlib, numpy, pandas, psutil, pynvml (+5 more)
-
-### Community 61 - "Graphs"
-Cohesion: 0.15
-Nodes (13): A, B, Classification Metrics Report, experiment, Full metrics table, Graphs, Macro F1 definition, POOLED (+5 more)
-
-### Community 62 - "Graphs"
-Cohesion: 0.15
-Nodes (13): A, B, Confusion matrices (TP / FP / TN / FN), Confusion Matrix Report, experiment, Graphs, POOLED, results/confusion_matrices/combined_confusion_matrices.png (+5 more)
-
-### Community 63 - "Graphs"
-Cohesion: 0.15
-Nodes (13): Aggregated results (pooled A + B, n = 1200), GPU inference, Graphs, Inference Time Report, logreg, pipeline.predict(X_test), results/inference_time/combined_inference_time_comparison.png, results/inference_time/logistic_regression_inference_time.png (+5 more)
-
-### Community 64 - "Consolidated performance summary (pooled A + B, n = 1200)"
-Cohesion: 0.15
-Nodes (13): always_down, always_up, Baseline comparison, Consolidated performance summary (pooled A + B, n = 1200), D1 Gold Trading FYP — Model Evaluation Report, Executive Summary, logreg, Output locations (+5 more)
-
-### Community 65 - "10. Summary Table"
-Cohesion: 0.15
-Nodes (13): 10. Summary Table, Check, D1 candle construction, Duplicate timestamps, External data coverage, Extreme price movements, Forward filling, Invalid OHLC (+5 more)
-
-### Community 66 - "Pipeline stages"
-Cohesion: 0.15
-Nodes (7): 3. Target-Label Generation, America/New_York, bt_entry_open_t1, bt_exit_close_t3, bt_fwd_ret_t1_t3, leakage_checks(), Pipeline stages
-
-### Community 67 - "Feature Importance (Random Forest, G6 combined)"
-Cohesion: 0.17
-Nodes (13): atr_14_pct, close_sma10_ratio, Feature Importance (Random Forest, G6 combined), Feature Importance (XGBoost, G6 combined), gold_silver_ratio, macd_signal, mom_log_5, roc_5 (+5 more)
-
-### Community 69 - "D1 Gold Trading FYP — Model Evaluation & Visualization Module"
-Cohesion: 0.18
-Nodes (12): Contents, CSV metrics, D1 Gold Trading FYP — Model Evaluation & Visualization Module, Execution, Folder structure, Graph descriptions, Graphs (all parts), Markdown reports (+4 more)
-
-### Community 70 - "outputs/results/pooled_predictions.joblib"
-Cohesion: 0.18
-Nodes (12): dict, e. Model probability outputs, experiment, int, list, out/features_experiment_A.csv, out/features_experiment_B.csv, outputs/results/pooled_predictions.joblib (+4 more)
-
-### Community 71 - "Feature files (features_experiment_A.csv, features_experiment_B.csv)"
-Cohesion: 0.17
-Nodes (12): 9. Missing Labels, All external features (present), All technical features, bt_entry_open_t1, bt_exit_close_t3, bt_fwd_ret_t1_t3, Column, Feature files (features_experiment_A.csv, features_experiment_B.csv) (+4 more)
-
-### Community 72 - "10. Output Files"
-Cohesion: 0.15
-Nodes (12): 10. Output Files, outputs/results/aggregate_results_A.csv, outputs/results/aggregate_results_B.csv, outputs/results/experiment_comparison.csv, outputs/results/fold_results_A.csv, outputs/results/fold_results_B.csv, outputs/results/fold_results.csv, outputs/results/gpu_benchmark.csv (+4 more)
-
-### Community 75 - "1. Data Sources"
-Cohesion: 0.18
-Nodes (11): 1. Data Sources, D1 clean (out/xauusd_d1_clean.csv), data/XAUUSD_H1.csv, ext/dxy.csv, ext/silver.csv, ext/spx.csv, ext/us10y.csv, ext/vix.csv (+3 more)
-
-### Community 76 - "6. Missing External-Market Observations"
-Cohesion: 0.18
-Nodes (11): 6. Missing External-Market Observations, DXY, Indicator, preprocess/, Silver, SPX, US10Y, us10y_chg1 (+3 more)
-
-### Community 77 - "1. Feature Groups Constructed"
-Cohesion: 0.18
-Nodes (11): 1. Feature Groups Constructed, 2. Leakage Validation, 3. Feature Count Control, 4. Next Steps (Part 4), Feature Engineering Summary — D1 Gold Direction Prediction, G1_technical, G2_technical_momentum, G3_technical_volatility (+3 more)
-
-### Community 78 - "E. Data quality"
-Cohesion: 0.18
-Nodes (11): Check, Duplicate timestamps, E. Data quality, ext/, external_data_metadata.json, Extreme anomalies, Invalid OHLC, Missing candles (+3 more)
-
-### Community 79 - "Experiment B (Technical + External)"
-Cohesion: 0.38
-Nodes (10): 3.1 Mean Metric Differences (B - A), Experiment A (Technical Only), Experiment B (Technical + External), logreg, logreg vs rf, logreg vs xgb, Pair (a vs b), rf (+2 more)
-
-### Community 80 - "What Is Correct"
-Cohesion: 0.20
-Nodes (10): Baseline on pooled test, Features leakage-safe, Gate 1 tests, Label distribution, No future info in features, Purge gap correctness, Scaling/imputation per-fold, Target Definition (+2 more)
-
-### Community 81 - "Data Quality"
-Cohesion: 0.20
-Nodes (10): Check, D1 candle construction, Data Quality, Duplicate timestamps, Invalid OHLC, Missing values in D1, Missing weekdays, Timezone handling (+2 more)
-
-### Community 82 - "A. Target correctness"
-Cohesion: 0.22
-Nodes (9): A. Target correctness, B. Feature leakage, bt_fwd_ret_t1_t3, build_features, close, close_utc, leakage_checks, lr.shift(k) (+1 more)
-
-### Community 83 - "Research 1 — Dael, Fares (2026)"
-Cohesion: 0.47
-Nodes (10): Baseline, Dataset period, Metrics, Prediction horizon, Related Research Comparison — D1 Gold Price Direction Prediction, Research 1 — Dael, Fares (2026), Research 2 — Pooja & Shakhzod Tulkinov (2026), Research 3 — Kartikey Yadav (2026) (+2 more)
-
-### Community 87 - "Software dependencies"
-Cohesion: 0.22
-Nodes (9): joblib, matplotlib, numpy, pandas, scikit-learn, scipy, seaborn, Software dependencies (+1 more)
-
-### Community 88 - "Jan–Mar 2026 Price Cluster (the "unusual" cluster)"
-Cohesion: 0.22
-Nodes (9): Close end (Mar 31), Close max, Close min, Close start (Jan 2), Daily returns std, Date range, Jan–Mar 2026 Price Cluster (the "unusual" cluster), Largest single-day move (+1 more)
-
-### Community 89 - "External features (EXT_FEATURES, 14 columns — us10y absent in practice)"
-Cohesion: 0.22
-Nodes (9): dxy_ret1/5, External features (EXT_FEATURES, 14 columns — us10y absent in practice), gold_silver_ratio, gold_silver_ratio_chg5, silver_ret1/5, spx_ret1/5, us10y_level/chg1/5, vix_chg1/5 (+1 more)
-
-### Community 90 - "Controlled Model Optimization Report — D1 Gold Direction Prediction"
-Cohesion: 0.31
-Nodes (9): 1. Best Parameters per Model (validation-selected), 2. Optimized vs Original Model Comparison, 3. Best Model by Metric (optimized variants), 4. Does Optimization Improve Over Original?, 5. Research Integrity Notes, Controlled Model Optimization Report — D1 Gold Direction Prediction, LOGREG, RF (+1 more)
-
-### Community 91 - "2. Performance by Regime (best model per regime)"
-Cohesion: 0.33
-Nodes (9): 1. Key Findings, 2. Performance by Regime (best model per regime), 3. Observation Counts by Regime, 4. Conclusion, HIGH, LOW, MEDIUM, Regime (+1 more)
-
-### Community 92 - "Software dependencies"
-Cohesion: 0.22
-Nodes (9): joblib, matplotlib, numpy, pandas, scikit-learn, scipy, Software dependencies, xgboost (+1 more)
-
-### Community 93 - "Technical Audit Report — D1 Gold Price Direction Prediction System"
-Cohesion: 0.22
-Nodes (9): C. Walk-forward leakage, D. Experiment A vs B comparability, evaluate_framework.main, G. Remediation required before improvement work, generate_splits, H. Research context, research/related_research_comparison.md, Technical Audit Report — D1 Gold Price Direction Prediction System (+1 more)
-
-### Community 94 - "Generalization Analysis — D1 Gold Direction Prediction"
-Cohesion: 0.39
-Nodes (9): 1. Performance Across Individual Folds, 2. Performance Across Market Periods, 3. Stability of Gains, 4. Sensitivity to Validation Window, 5. Comparison with Simple Baselines, Generalization Analysis — D1 Gold Direction Prediction, logreg, rf (+1 more)
-
-### Community 95 - "results/comparison/"
-Cohesion: 0.29
-Nodes (8): accuracy_comparison.png, confidence_comparison.png, f1_comparison.png, precision_comparison.png, recall_comparison.png, results/comparison/, results/precision_recall/, roc_auc_comparison.png
-
-### Community 96 - "F. Reported numbers — verified against artifacts"
-Cohesion: 0.25
-Nodes (8): All CPU, always_up_accuracy, Always-UP baseline, Claim, F. Reported numbers — verified against artifacts, No model beats always-UP baseline, Overall UP-label rate, RF highest ROC-AUC
-
-### Community 97 - "Data Preprocessing Pipeline"
-Cohesion: 0.29
-Nodes (7): 31 Technical Features, Data Preprocessing Pipeline, Gate 1 Verification Report, features_experiment_A.csv, pyproject.toml, vol_20 Volatility Threshold, xauusd_d1_clean.csv
-
-### Community 98 - "results/metrics/"
-Cohesion: 0.29
-Nodes (7): classification_metrics.csv, confidence_metrics.csv, inference_time_metrics.csv, memory_consumption.csv, model_performance_summary.csv, results/metrics/, roc_auc_metrics.csv
-
-### Community 99 - "Reports"
-Cohesion: 0.29
-Nodes (7): classification_metrics_report.md, confidence_calibration_report.md, confusion_matrix_report.md, inference_time_report.md, model_evaluation_report.md, Reports, resource_consumption_report.md
-
-### Community 100 - "results/confidence/"
-Cohesion: 0.29
-Nodes (7): combined_confidence_comparison.png, confidence_vs_correctness.png, logistic_regression_confidence.png, random_forest_confidence.png, reliability_diagrams.png, results/confidence/, xgboost_confidence.png
-
-### Community 101 - "9. What Is Incorrect / Problematic"
-Cohesion: 0.29
-Nodes (7): 9. What Is Incorrect / Problematic, Baseline discrepancy not explained in reports, ext/us10y.csv, external_data_metadata.json, Issue, out/features_experiment_B.csv, outputs/experiment_B/results/experiment_B_config.json
-
-### Community 102 - "Walk-forward configuration (evaluate_framework.py / models/train_d1.py)"
-Cohesion: 0.29
-Nodes (7): Gap (purge), Initial train, Number of folds, Split type, Test per fold, Validation per fold, Walk-forward configuration (evaluate_framework.py / models/train_d1.py)
-
-### Community 103 - "Best Parameters (validation-selected)"
-Cohesion: 0.57
-Nodes (7): Best Parameters (validation-selected), Final Validation Results (Configuration A, frozen Part 4 parameters), Logistic Regression, Original Models on G1 Technical Features (31 features), Random Forest, Search Spaces (small & controlled), XGBoost
-
-### Community 104 - "Feature Group Contribution Summary"
-Cohesion: 0.29
-Nodes (7): Combined (G vs F), External raw (D vs A), Feature Group Added, Feature Group Contribution Summary, Interactions (F vs D), Momentum (B vs A), Volatility (C vs A)
-
-### Community 105 - "Tests Performed (6 total, Holm-Bonferroni corrected)"
-Cohesion: 0.29
-Nodes (7): logreg McNemar, logreg PT, RF McNemar, RF PT, Tests Performed (6 total, Holm-Bonferroni corrected), XGB McNemar, XGB PT
-
-### Community 107 - "results/memory_usage/"
-Cohesion: 0.33
-Nodes (6): combined_cpu_ram_comparison.png, combined_gpu_vram_comparison.png, logistic_regression_memory.png, random_forest_memory.png, results/memory_usage/, xgboost_memory.png
-
-### Community 108 - "results/inference_time/"
-Cohesion: 0.33
-Nodes (6): combined_inference_time_comparison.png, logistic_regression_inference_time.png, random_forest_inference_time.png, results/inference_time/, throughput_comparison.png, xgboost_inference_time.png
-
-### Community 109 - "Summary Table"
-Cohesion: 0.33
-Nodes (6): Improved Best Model, Model to select for FYP, Original Best Model, Question, Recommended next steps, Summary Table
-
-### Community 111 - "inference_time_monitor.py"
-Cohesion: 0.16
 Nodes (14): aggregate_records(), _aggregate_value(), build_splits(), collect_records(), gpu_name(), load_experiment(), load_pipeline(), main() (+6 more)
 
-### Community 112 - "results/confusion_matrices/"
-Cohesion: 0.40
-Nodes (5): combined_confusion_matrices.png, logistic_regression_cm.png, random_forest_cm.png, results/confusion_matrices/, xgboost_cm.png
+### Community 32 - "model_factory.py"
+Cohesion: 0.12
+Nodes (5): get_model(), _logreg_pipeline(), ModelConfig, _rf_pipeline(), _xgb_pipeline()
 
-### Community 113 - "results/macro_f1/"
-Cohesion: 0.40
-Nodes (5): combined_macro_f1_comparison.png, logreg_macro_f1.png, results/macro_f1/, rf_macro_f1.png, xgb_macro_f1.png
+### Community 33 - "AI-Based Gold Trading Decision-Support System (D1 Three-Day-Ahead Direction Prediction)"
+Cohesion: 0.09
+Nodes (21): 1. H1 → D1 Resampling (MT5 NY-Close), 2. Availability-Aware External Merge, 3. Feature Engineering, 4. Target & Sample, Aggregate Comparison: Experiment A vs B, AI-Based Gold Trading Decision-Support System (D1 Three-Day-Ahead Direction Prediction), Artifacts Generated, Conclusion & Recommendation (+13 more)
 
-### Community 114 - "results/roc_auc/"
-Cohesion: 0.40
-Nodes (5): combined_roc_comparison.png, logistic_regression_roc.png, random_forest_roc.png, results/roc_auc/, xgboost_roc.png
+### Community 34 - "layout.tsx"
+Cohesion: 0.15
+Nodes (16): App(), NotFound(), ApiHealthContext, ApiHealthContextType, ApiHealthProvider(), ApiState, ConnectionIndicator(), Header() (+8 more)
 
-### Community 115 - "Experiment A (aggregate_results_A.csv) — mean across 3 folds"
-Cohesion: 0.60
-Nodes (5): Experiment A (aggregate_results_A.csv) — mean across 3 folds, Experiment B (aggregate_results_B.csv) — mean across 3 folds, logreg, rf, xgb
+### Community 35 - "Model Freeze Report — AI Gold Trading FYP"
+Cohesion: 0.17
+Nodes (11): Acceptance Criteria, Frozen Artifact (`artifacts/frozen/v1/`), Frozen Decision Configuration, Frozen Risk Configuration, Inference Safeguards, Integrity, Manifest Contents, Model Freeze Report — AI Gold Trading FYP (+3 more)
 
-### Community 116 - "Comparison Against Baselines"
-Cohesion: 0.60
-Nodes (5): Comparison Against Baselines, Comparison Table (Original G1 vs Optimized G6), logreg, rf, xgb
+### Community 36 - "engine.py"
+Cohesion: 0.12
+Nodes (10): CostModel, _record(), ScheduledPosition, _annualized_return(), compute_all_metrics(), compute_equity_metrics(), compute_trade_metrics(), _max_drawdown() (+2 more)
 
-### Community 117 - "XGBoost Runtime Comparison — CPU vs GPU"
-Cohesion: 0.40
+### Community 37 - "FrozenPredictor"
+Cohesion: 0.08
+Nodes (12): Documentation, Layer 2 — Preprocessing & Feature Engineering, Layer 7 — Freeze & Deployment, Requirements Traceability Matrix — AI Gold Trading FYP, FrozenPredictor, _sha256_file(), InferenceResponse, test_credential_detector_catches_hardcoded_secrets() (+4 more)
+
+### Community 38 - "compilerOptions"
+Cohesion: 0.10
+Nodes (20): compilerOptions, allowArbitraryExtensions, allowImportingTsExtensions, erasableSyntaxOnly, jsx, lib, module, moduleDetection (+12 more)
+
+### Community 39 - "D1 Gold Trading FYP — Model Evaluation & Visualization Module"
+Cohesion: 0.10
+Nodes (20): Contents, D1 Gold Trading FYP — Model Evaluation & Visualization Module, Execution, Folder structure, Graph descriptions, Hardware monitoring, Important cautions, Installation (+12 more)
+
+### Community 40 - "csv_prefix"
+Cohesion: 0.12
+Nodes (5): csv_prefix(), TestPipelineIntegration, development_api(), development_fixture_dir(), test_csv_prefix_stops_before_first_excluded_payload()
+
+### Community 41 - "app.py"
+Cohesion: 0.32
+Nodes (13): _kpi(), _load_json(), page_backtest(), page_market(), page_models(), page_mt5(), page_overview(), page_research() (+5 more)
+
+### Community 42 - "FYP Demonstration Guide — AI Gold Trading FYP"
+Cohesion: 0.10
+Nodes (19): 10. Common Supervisor Questions & Answers, 11. Known Issues / Workarounds, 1. Before the Demo, 2. Suggested Presentation Sequence, 3. Explaining the Seven Layers, 4. BUY / SELL / HOLD Demonstration, 5. Explaining Probability Outputs, 6. Explaining the Volatility-Risk Layer (+11 more)
+
+### Community 43 - "evaluate.py"
+Cohesion: 0.24
+Nodes (7): 5. Whether the Baseline Was Calculated on the Same Test Observations as the Models, `models/evaluate.py`, balanced_accuracy_score(), compute_baseline_metrics(), diebold_mariano_test(), evaluate_predictions(), pesaran_timmermann_test()
+
+### Community 44 - "Model Improvement — D1 Gold Trading Decision-Support System"
+Cohesion: 0.11
+Nodes (18): Contact, Dependencies, Directory Structure, Key Files, Main Result, Model Improvement — D1 Gold Trading Decision-Support System, Overview, Part 1 — Audit (+10 more)
+
+### Community 45 - "package.json"
+Cohesion: 0.15
+Nodes (17): devDependencies, oxlint@^1.90.0, playwright@^1.65.1, @types/node@^24.19.2, @types/react@^19.3.0, @types/react-dom@^19.3.0, typescript@~7.0.2, name (+9 more)
+
+### Community 46 - "Dashboard.tsx"
+Cohesion: 0.17
+Nodes (7): ErrorBoundary, RiskBadge(), SignalBadge(), Skeleton(), StatusIndicator(), DashboardPage(), filterByDateRange()
+
+### Community 47 - "AI-Based Gold Trading Decision-Support System (D1 Three-Day-Ahead Direction Prediction)"
+Cohesion: 0.11
+Nodes (17): 1. Fixed Hard-Coded Windows Paths (`preprocess/preprocess.py`), 2. Updated Dependencies (`pyproject.toml`), 3. Created Comprehensive Test Suite (`preprocess/test_gate1.py`), AI-Based Gold Trading Decision-Support System (D1 Three-Day-Ahead Direction Prediction), Changes Made, D1 Candle Construction (MT5 NY-Close), Executive Summary, Features (31 Technical Indicators) (+9 more)
+
+### Community 48 - "TestFeatureEngineering"
+Cohesion: 0.05
+Nodes (9): 2. Feature Data Quality, 3. US10Y Data Quality, 4. External Indicator Quality, 5. Leakage Checks, 6. Known Data Limitations, 7. Conclusion, Data Quality Report — AI Gold Trading FYP, TestFeatureEngineering (+1 more)
+
+### Community 49 - "predictor.py"
+Cohesion: 0.13
+Nodes (6): BacktestConfig, run_strategy_comparison(), load_model_predictions(), main(), select_confidence_threshold(), InferenceInput
+
+### Community 50 - "XAU Sense feature engineering and ablation"
+Cohesion: 0.33
+Nodes (6): Features investigated, Forward development check, Matched development design, Reproduction and checks, Validation results, XAU Sense feature engineering and ablation
+
+### Community 51 - "Research Limitations — AI Gold Trading FYP"
+Cohesion: 0.12
+Nodes (16): 1. Predictive Performance (Primary Limitation), 2. Classification vs Profitability, 3. Data Limitations, 4. Methodology Limitations, 5. SHAP Explainability Limitations, 6. MT5 / Deployment Limitations, 7. Scope Limitations, 8. General Limitations (+8 more)
+
+### Community 52 - "compilerOptions"
+Cohesion: 0.12
+Nodes (16): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, noEmit, noFallthroughCasesInSwitch (+8 more)
+
+### Community 53 - "confusion_metrics.py"
+Cohesion: 0.25
+Nodes (13): as_int_arrays(), build_metric_rows(), compute_metrics(), _draw_cm(), _grouped_bar(), load_predictions(), main(), plot_combined_confusion_matrices() (+5 more)
+
+### Community 54 - "XAU Sense nested feature selection"
+Cohesion: 0.33
+Nodes (6): Candidate pool and nested design, Importance, stability and interpretation, Screening, missingness and drift, Validation results, Verification and reproduction, XAU Sense nested feature selection
+
+### Community 55 - "run_project.py"
+Cohesion: 0.21
+Nodes (15): cmd_api(), cmd_backtest(), cmd_collect(), cmd_dashboard(), cmd_evaluate(), cmd_features(), cmd_mt5_check(), cmd_predict() (+7 more)
+
+### Community 56 - "2. Pages"
+Cohesion: 0.12
+Nodes (15): 1. How to Start, 2.1 Overview, 2.2 Market Analysis, 2.3 Model Comparison, 2.4 Risk Analysis, 2.5 Backtesting, 2.6 Explainable AI (SHAP), 2.7 MT5 Integration (+7 more)
+
+### Community 57 - "Gate 3 Verification Report — Risk, Decision, Backtesting"
+Cohesion: 0.12
+Nodes (15): Acceptance Criteria, Cost model (documented assumptions), Execution timeline verified, Frozen thresholds, Gate 3 Verification Report — Risk, Decision, Backtesting, Implemented, Implemented, Layer 4 — Risk Estimation (`risk/risk_engine.py`) (+7 more)
+
+### Community 58 - "Model Comparison Report — AI Gold Trading FYP"
+Cohesion: 0.12
+Nodes (15): Baseline Comparison, Conclusion, External Indicator Impact, Fresh Holdout (2026-01-02 → 2026-09-23, 188 samples, untouched by training), Interpretability, Logistic Regression, Model Comparison Report — AI Gold Trading FYP, Model Configurations Evaluated (+7 more)
+
+### Community 59 - "dependencies"
+Cohesion: 0.12
+Nodes (16): dependencies, axios@^1.21.1, clsx@^2.1.1, lucide-react@^1.77.0, postcss@^8.5.33, react@^19.3.1, react-dom@^19.3.1, react-router-dom@^7.18.6 (+8 more)
+
+### Community 60 - "Appendix C: To Be Determined List"
+Cohesion: 0.12
+Nodes (16): Appendix C: To Be Determined List, Appendix D: Implementation Contracts and Traceability, D.1 Delivery and operator commands, D.2 Local HTTP interface, D.3 Features, model provenance and integrity, D.4 Risk, freshness and research authorization, D.5 Inference and MT5 contracts, Evidence for FR-065 through FR-067 (+8 more)
+
+### Community 61 - "Feature Contribution Analysis — D1 Gold Direction Prediction"
+Cohesion: 0.12
+Nodes (15): 1. Feature Group Definitions, 2. Aggregate Results by Model × Feature Group, 3. Best Feature Group per Model (by balanced accuracy), 4. Feature Group Contribution Analysis, 5. Feature Importance (tree-based models), 6. Consistency Across Folds, 7. Multiple Comparisons Disclosure, A vs B: Momentum features (+7 more)
+
+### Community 62 - "Data Quality Audit — D1 Gold Trading Decision-Support System"
+Cohesion: 0.12
+Nodes (16): 10. Summary Table, 11. Conclusion, 1. Data Sources, 2. Missing Values, 3. Duplicate Timestamps, 4. Daily Candle Construction, 5. Timezone Handling, 6. Missing External-Market Observations (+8 more)
+
+### Community 63 - "capture_screenshots.cjs"
+Cohesion: 0.14
+Nodes (11): { chromium }, fs, http, main(), path, ROOT, SCREENSHOT_DIR, { spawn } (+3 more)
+
+### Community 64 - "XAU Sense data quality and leakage audit"
+Cohesion: 0.33
+Nodes (6): Corrected model results, Data quality before and after, External series availability and revisions, Target and evaluation controls, Verification and reproduction, XAU Sense data quality and leakage audit
+
+### Community 65 - "DEXTER Web UI/UX Enhancement & System Verification Report"
+Cohesion: 0.13
+Nodes (14): 1. Executive Summary, 3. UI/UX Design System Specification, 4. API & Lightweight Charts Architecture, 5. Status of the Eight Production Pages, 7. Automated Test Suite & Build Verification, 8. Browser Verification & Visual Evidence, 9. Genuine Remaining Limitations & Scope Boundaries, Automated Pytest Suite (+6 more)
+
+### Community 66 - "Project Inspection — D1 Gold Trading Decision-Support System"
+Cohesion: 0.13
+Nodes (14): 10. What Needs Fixing (Prioritized), 11. Issues That Could Explain Low Performance, 12. Prioritized Action Plan for Part 2, 1. Repository Layout, 4. Train/Validation/Test Splitting, 6. Existing Experiment Results, 8. What Is Correct, 9. What Is Incorrect / Problematic (+6 more)
+
+### Community 67 - "Baseline Analysis — D1 Gold Trading Direction Prediction"
+Cohesion: 0.13
+Nodes (14): 1. Reference Baseline Recommendation, 2. Baseline Performance Summary, 3. ML Model Performance Summary, 4. Key Findings, 5. Research Integrity Notes, always_down, always_up, Baseline Analysis — D1 Gold Trading Direction Prediction (+6 more)
+
+### Community 68 - "scripts/feature_ablation.py"
+Cohesion: 0.13
+Nodes (21): build_candidate_features(), add(), CandidateFeatures, _dmi(), _ema(), FeatureSpec, _ratio(), _rsi_centered() (+13 more)
+
+### Community 69 - "_get_predictor"
+Cohesion: 0.14
+Nodes (9): _get_predictor(), health(), model_info(), risk_status(), signal_latest(), test_api_health_endpoint(), test_api_model_info_endpoint(), test_api_risk_status_endpoint() (+1 more)
+
+### Community 70 - "risk"
+Cohesion: 0.14
+Nodes (14): risk, high_quantile, lot_step, low_quantile, margin_requirement, max_aggregate_exposure, max_lot, max_position_exposure (+6 more)
+
+### Community 71 - "HYPERPARAMETER_OPTIMIZATION_REPORT.md"
+Cohesion: 0.14
+Nodes (12): Class imbalance and recency, Classifier threshold and confidence gate, Design, Optional models and ensembles, Probability calibration, Reproduction and verification, Default versus nested optimization, Inner-selected settings (+4 more)
+
+### Community 72 - "models.py"
+Cohesion: 0.29
+Nodes (7): make_logreg(), make_logreg_original(), make_rf(), make_rf_original(), make_xgb(), make_xgb_original(), _prefix()
+
+### Community 73 - "test_point_in_time.py"
+Cohesion: 0.18
+Nodes (22): mature_splits(), add_external(), matched_partitions(), evaluation_dates(), sources_for(), test_all_features_match_truncated_market_and_gold_history(), test_external_features_reject_an_unavailable_observation(), test_mutated_future_prices_and_delayed_revisions_cannot_change_past_features() (+14 more)
+
+### Community 74 - "2. Preprocessing and Feature-Engineering Logic"
+Cohesion: 0.50
+Nodes (4): 2. Preprocessing and Feature-Engineering Logic, Backtest columns (never model inputs), External features (EXT_FEATURES, 14 columns — us10y absent in practice), Feature list (TECH_FEATURES, 31 columns)
+
+### Community 75 - "Leakage Verification Report — AI Gold Trading FYP"
+Cohesion: 0.15
+Nodes (10): 2. External Data Leakage Checks, 3. Walk-Forward Purge Checks, 4. Training-Only Preprocessing, 5. Model Selection Integrity, 6. Fresh Holdout Integrity, 7. Inference Leakage Safeguards, Conclusion, Leakage Verification Report — AI Gold Trading FYP (+2 more)
+
+### Community 76 - "4. System Features"
+Cohesion: 0.15
+Nodes (13): 4.1.1 Description and Priority, 4.1.2 Stimulus/Response Sequences, 4.1.3 Functional Requirements, 4.1 Market Data Acquisition and Source Verification, 4.2.1 Description and Priority, 4.2.2 Stimulus/Response Sequences, 4.2.3 Functional Requirements, 4.2 Data Cleaning, Alignment and Leakage Prevention (+5 more)
+
+### Community 78 - "Audit Summary — D1 Gold Trading Decision-Support System"
+Cohesion: 0.15
+Nodes (12): 1. What Is Correct, 2. What Is Incorrect / Problematic, 3. What Needs Fixing (Prioritized), 4. Issues That Could Explain Low Performance, 5. Research Integrity Compliance, 6. Prioritized Action Plan for Part 2, 7. Deliverables Created, 8. Bottom Line (+4 more)
+
+### Community 79 - "4. Risk Implications"
+Cohesion: 0.15
+Nodes (12): 1. Regime Definitions, 2. Performance by Regime (aggregate across 3 folds), 3. Regime Contribution Analysis, 4. Risk Implications, Causal claim disclaimer, Do high-volatility conditions produce more false signals?, Does high volatility correspond to lower predictive performance?, Greater uncertainty in HIGH volatility? (+4 more)
+
+### Community 80 - "Data Source Specification — AI Gold Trading FYP"
+Cohesion: 0.17
+Nodes (11): 10. Known Limitations, 1. Instrument Specification, 2. Primary Data Source (XAUUSD), 3. D1 Construction, 4. External Indicators, 5. US10Y (DGS10) Specifics, 6. Availability Assumptions, 7. Chronological Split Protocol (+3 more)
+
+### Community 81 - "Strategy Backtest Report — AI Gold Trading FYP"
+Cohesion: 0.17
+Nodes (11): Cost Model (documented assumptions), Cost Sensitivity (Experiment A, from actual trade logs), Execution Timeline (verified), Key Findings, Output Files, Position-Overlap Policy, Results — Experiment A, Results — Experiment B (+3 more)
+
+### Community 82 - "charts.tsx"
+Cohesion: 0.30
+Nodes (11): 2. Root Cause Analysis & Diagnosed Deficiencies, CandlestickChart(), CandlestickChartProps, CHART_COLORS, isValidNumber(), isValidTime(), LineChart(), LineChartProps (+3 more)
+
+### Community 83 - "MT5 Integration Setup — AI Gold Trading FYP"
+Cohesion: 0.17
+Nodes (11): 1. Prerequisites (manual — human action required), 2. Locate the Common/Files directory (bridge location), 3. Compile the EA, 4. Attach the EA, 5. Signal flow, 6. Safeguards (all implemented), 7. Pending (human intervention), 8. Dry-run verification (no MT5 login needed) (+3 more)
+
+### Community 84 - "Ablation Study Report — AI Gold Trading FYP"
+Cohesion: 0.17
+Nodes (11): 1. External Indicator Ablation (Experiment A vs Experiment B), 2. Risk-Layer Ablation (Prediction-Only vs Risk-Aware), 3. Transaction Cost Sensitivity, Ablation Study Report — AI Gold Trading FYP, Conclusion, Experiment A Results, Files, Finding (+3 more)
+
+### Community 85 - "get"
+Cohesion: 0.18
+Nodes (6): data_backtest_summary(), data_shap(), history_signals(), root(), test_api_backtest_summary_endpoint(), test_api_shap_endpoint()
+
+### Community 86 - "argparse"
+Cohesion: 0.15
+Nodes (7): load_model(), main(), predict(), prepare_latest_features(), load_background(), load_model(), main()
+
+### Community 87 - "Final Verification Report — AI Gold Trading FYP"
+Cohesion: 0.18
+Nodes (10): A. Executive Summary, B. Before vs After, C. Model Results (OOS Test Folds, 582 samples, up-rate 60.1%), D. Strategy Results (Experiment A, 582 days), E. Testing Results, F. Dashboard Status, Final Verification Report — AI Gold Trading FYP, G. MT5 Status (+2 more)
+
+### Community 89 - "audit_data_quality.py"
+Cohesion: 0.16
+Nodes (13): load_features(), align_external(), external_events(), next_ny_day(), utc_series(), build_experiments(), build_labels(), alignment_issues() (+5 more)
+
+### Community 90 - "freeze.py"
+Cohesion: 0.29
+Nodes (5): fit_risk_thresholds(), freeze(), main(), _sha256_file(), test_fit_thresholds_insufficient_data()
+
+### Community 91 - "Baseline Discrepancy Analysis — 55% vs 61.7% Always-UP"
+Cohesion: 0.20
+Nodes (9): 1. The Two Figures in Question, 2. Label Distribution in the Complete Dataset, 3. Label Distribution in Each Chronological Split, 4. Label Distribution in Every Walk-Forward Fold (Test Only), 6. Experiment A vs B Observation Counts, 7. Root Cause of the Discrepancy, 8. Is This a Problem?, 9. Conclusion (+1 more)
+
+### Community 93 - "Controlled Model Optimization Report — D1 Gold Direction Prediction"
+Cohesion: 0.20
+Nodes (9): 1. Best Parameters per Model (validation-selected), 2. Optimized vs Original Model Comparison, 3. Best Model by Metric (optimized variants), 4. Does Optimization Improve Over Original?, 5. Research Integrity Notes, Controlled Model Optimization Report — D1 Gold Direction Prediction, LOGREG, RF (+1 more)
+
+### Community 94 - "Final Validation Report — D1 Gold Direction Prediction"
+Cohesion: 0.20
+Nodes (9): 1. Methodology, 2. Aggregate Results (mean ± std across 3 folds), 3. Statistical Significance, 4. Performance Stability, 5. Final Verdict, 6. Recommendation, 7. Research Integrity Compliance, Executive Summary (+1 more)
+
+### Community 96 - "test_api.py"
+Cohesion: 0.22
+Nodes (4): data_ablation(), research_metrics(), test_api_ablation_endpoint(), test_api_research_metrics_endpoint()
+
+### Community 97 - "_json_or_error"
+Cohesion: 0.25
+Nodes (5): data_feature_importance(), _json_or_error(), _read_csv(), clean(), test_api_feature_importance_endpoint()
+
+### Community 98 - "evaluation"
+Cohesion: 0.22
+Nodes (9): evaluation, confidence_candidates, gap, init_train_frac, min_val_trades, random_seed, selection_metric, test_frac (+1 more)
+
+### Community 99 - "Gate 2 Verification Report — Prediction Models"
+Cohesion: 0.22
+Nodes (8): Acceptance Criteria, Baselines, Gate 2 Verification Report — Prediction Models, Methodology, Model Selection (Validation-Based), Results (OOS Test Folds, 582 samples, up-rate 60.1%), SHAP Explainability, Summary
+
+### Community 100 - "vite.config.ts"
+Cohesion: 0.22
+Nodes (6): vite@^8.3.6, @vitejs/plugin-react@^6.1.2, __dirname, __filename, vite, @vitejs/plugin-react
+
+### Community 101 - "XAU_Sense_SRS_v1.1_3bdf2eac.md"
+Cohesion: 0.22
+Nodes (8): 3.1 User Interfaces, 3.2 Hardware Interfaces, 3.3 Software Interfaces, 3.4 Communications Interfaces, 3. External Interface Requirements, Appendix A: Glossary, Revision History, Table of Contents
+
+### Community 104 - "Selected Feature Set — D1 Gold Direction Prediction"
+Cohesion: 0.22
+Nodes (8): 1. Recommendation, 2. Aggregate Comparison (best model per configuration), 3. Per-Model Best Feature Group, 4. External-Market Features, 5. Feature Group Contribution Summary, 6. Research Integrity Notes, Rationale, Selected Feature Set — D1 Gold Direction Prediction
+
+### Community 106 - "Feature Dictionary — D1 Gold Direction Prediction"
+Cohesion: 0.22
+Nodes (8): Feature Dictionary — D1 Gold Direction Prediction, G1 — Existing Technical Indicators (31 features), G2 — Momentum Features (added), G3 — Volatility Features (added), G4 — Candlestick Features (added), G5 — External-Market Features (added), G6 — Combined Feature Set, Leakage Safety
+
+### Community 107 - "Technical Audit Report — D1 Gold Price Direction Prediction System"
+Cohesion: 0.29
+Nodes (6): D. Experiment A vs B comparability, E. Data quality, F. Reported numbers — verified against artifacts, G. Remediation required before improvement work, H. Research context, Technical Audit Report — D1 Gold Price Direction Prediction System
+
+### Community 108 - "1. XAUUSD D1 Data Quality"
+Cohesion: 0.09
+Nodes (3): 1. XAUUSD D1 Data Quality, TestDataDimensions, TestTimestampHandling
+
+### Community 109 - "PROJECT_PROGRESS.md — AI Gold Trading FYP"
+Cohesion: 0.22
+Nodes (8): Actual model results (OOS test folds, 582 samples, up-rate 60.14%), Completion Summary, Fresh holdout (2026-01-02 to 2026-09-23, 188 samples, up-rate 49.5%, untouched by training), Key decisions / notes, Next actions, Phase status, PROJECT_PROGRESS.md — AI Gold Trading FYP, Status snapshot
+
+### Community 110 - "config.yaml"
+Cohesion: 0.25
+Nodes (7): backtest, cost_scenario, initial_capital, risk_free_daily, dashboard, host, port
+
+### Community 111 - "2. Overall Description"
+Cohesion: 0.25
+Nodes (8): 2.1 Product Perspective, 2.2 Product Functions, 2.3 User Classes and Characteristics, 2.4 Operating Environment, 2.5 Design and Implementation Constraints, 2.6 User Documentation, 2.7 Assumptions and Dependencies, 2. Overall Description
+
+### Community 113 - "ablation_analysis.py"
+Cohesion: 0.36
+Nodes (3): cost_sensitivity(), load_trades(), main()
+
+### Community 115 - "data"
+Cohesion: 0.29
+Nodes (7): data, ext_dir, h1_csv, horizon_days, out_dir, timeframe, xau_symbol
+
+### Community 117 - "System Architecture — AI Gold Trading FYP"
+Cohesion: 0.29
+Nodes (6): Component Responsibilities, Data Flow, Data Integrity, Overview, Security Boundaries, System Architecture — AI Gold Trading FYP
+
+### Community 118 - "cmd_web"
+Cohesion: 0.29
+Nodes (5): 6. Automation & Startup Scripts, One-Command Batch Launcher (`start_web.bat`), Python Project Orchestrator (`run_project.py web`), cmd_web(), is_port_in_use()
+
+### Community 120 - "Executive Summary"
+Cohesion: 0.29
+Nodes (6): Baseline comparison, Consolidated performance summary (pooled A + B, n = 1200), D1 Gold Trading FYP — Model Evaluation Report, Executive Summary, Output locations, Parts completed
+
+### Community 121 - "Resource Consumption Report"
+Cohesion: 0.29
+Nodes (6): CPU RAM (process RSS, MB), GPU VRAM, Graphs, Hardware, Limitations, Resource Consumption Report
+
+### Community 122 - "fetch_us10y"
+Cohesion: 0.36
+Nodes (3): build_d1(), fetch_us10y(), load_external()
+
+### Community 123 - "Related Research Comparison — D1 Gold Price Direction Prediction"
+Cohesion: 0.29
+Nodes (6): Related Research Comparison — D1 Gold Price Direction Prediction, Research 1 — Dael, Fares (2026), Research 2 — Pooja & Shakhzod Tulkinov (2026), Research 3 — Kartikey Yadav (2026), Research 4 — Foroutan & Lahmiri (2024), Summary of Comparability
+
+### Community 125 - "Generalization Analysis — D1 Gold Direction Prediction"
+Cohesion: 0.29
+Nodes (6): 1. Performance Across Individual Folds, 2. Performance Across Market Periods, 3. Stability of Gains, 4. Sensitivity to Validation Window, 5. Comparison with Simple Baselines, Generalization Analysis — D1 Gold Direction Prediction
+
+### Community 126 - "Statistical Tests — D1 Gold Direction Prediction"
+Cohesion: 0.29
+Nodes (6): 1. McNemar's Test vs Always-UP Baseline (per fold), 2. Pesaran-Timmermann Test vs Always-UP Baseline (per fold), 3. Combined Evidence (Fisher's method across folds), 4. Holm-Bonferroni Multiple-Testing Correction, 5. Interpretation, Statistical Tests — D1 Gold Direction Prediction
+
+### Community 127 - "SHAP Explainability Report — AI Gold Trading FYP"
+Cohesion: 0.29
+Nodes (6): Files, Global Feature Importance (mean |SHAP|), Interpretation Notes, Limitations, Model, SHAP Explainability Report — AI Gold Trading FYP
+
+### Community 128 - ".oxlintrc.json"
+Cohesion: 0.33
+Nodes (5): plugins, rules, react/only-export-components, react/rules-of-hooks, $schema
+
+### Community 129 - "1. Introduction"
+Cohesion: 0.33
+Nodes (6): 1.1 Purpose, 1.2 Document Conventions, 1.3 Intended Audience and Reading Suggestions, 1.4 Product Scope, 1.5 References, 1. Introduction
+
+### Community 130 - "5. Other Nonfunctional Requirements"
+Cohesion: 0.33
+Nodes (6): 5.1 Performance Requirements, 5.2 Safety Requirements, 5.3 Security Requirements, 5.4 Software Quality Attributes, 5.5 Business Rules, 5. Other Nonfunctional Requirements
+
+### Community 131 - "Appendix B: Analysis Models"
+Cohesion: 0.33
+Nodes (6): Appendix B: Analysis Models, B.1 System Context Diagram, B.2 System Architecture and Data Flow, B.3 Risk-Aware Decision Flow, B.4 Use-Case Catalog, B.5 Expanded Critical Use Cases
+
+### Community 132 - "Confidence & Calibration Report"
+Cohesion: 0.33
+Nodes (5): Calibration method, Confidence & calibration metrics, Confidence & Calibration Report, Confidence is not accuracy, Graphs
+
+### Community 133 - "Baseline Model Comparison — D1 Gold Trading Direction Prediction"
+Cohesion: 0.33
+Nodes (5): 1. Aggregate Results (mean ± std across 3 folds), 2. Best Model by Metric, 3. Does Any ML Model Beat the Simple Baselines?, 4. Per-Fold Details, Baseline Model Comparison — D1 Gold Trading Direction Prediction
+
+### Community 134 - "Feature Correlation Analysis — D1 Gold Direction Prediction"
+Cohesion: 0.33
+Nodes (5): 1. Highly Correlated Feature Pairs (|r| > 0.90), 2. Top 20 Features by |Correlation with Target|, 3. Correlation Distribution, 4. Redundancy Recommendations, Feature Correlation Analysis — D1 Gold Direction Prediction
+
+### Community 135 - "Feature Engineering Summary — D1 Gold Direction Prediction"
+Cohesion: 0.33
+Nodes (5): 1. Feature Groups Constructed, 2. Leakage Validation, 3. Feature Count Control, 4. Next Steps (Part 4), Feature Engineering Summary — D1 Gold Direction Prediction
+
+### Community 136 - "Feature Quality Report — D1 Gold Direction Prediction"
+Cohesion: 0.33
+Nodes (5): 1. Missing Values per Feature, 2. Extreme Values (|z| > 4), 3. Zero-Variance / Near-Constant Features, 4. Data Quality Notes, Feature Quality Report — D1 Gold Direction Prediction
+
+### Community 137 - "Final Research Report — D1 Gold Trading Decision-Support System"
+Cohesion: 0.33
+Nodes (5): 13. Limitations, 1. Executive Summary, Appendix: Project Structure, Final Research Report — D1 Gold Trading Decision-Support System, Key Finding
+
+### Community 138 - "12. Original vs Improved Comparison"
+Cohesion: 0.33
+Nodes (6): 12. Original vs Improved Comparison, Comparison Against Baselines, Comparison Table (Original G1 vs Optimized G6), Did Optimization Improve Performance?, Improved Best Model, Original Best Model
+
+### Community 139 - "XGBoost Runtime Comparison — CPU vs GPU"
+Cohesion: 0.33
 Nodes (5): Comparison, CPU Runtime, GPU Runtime (CUDA), Recommendation, XGBoost Runtime Comparison — CPU vs GPU
 
-### Community 118 - "Regime Definitions — D1 Gold Direction Prediction"
-Cohesion: 0.50
-Nodes (5): 1. Volatility Regimes, 2. Trend Regimes, 3. Combined Regimes (6 buckets), Fold, Regime Definitions — D1 Gold Direction Prediction
+### Community 140 - "Regime Analysis Summary — D1 Gold Direction Prediction"
+Cohesion: 0.33
+Nodes (5): 1. Key Findings, 2. Performance by Regime (best model per regime), 3. Observation Counts by Regime, 4. Conclusion, Regime Analysis Summary — D1 Gold Direction Prediction
 
-### Community 119 - "Accuracy comparison across experiments"
-Cohesion: 0.50
-Nodes (4): Accuracy comparison across experiments, Logistic Regression, Random Forest, XGBoost
+### Community 141 - "evaluate.py"
+Cohesion: 0.21
+Nodes (4): EvaluationResult, load_results(), print_summary(), save_results()
 
-### Community 120 - "Pooled confusion matrices for 1,200 observations per model"
-Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled confusion matrices for 1,200 observations per model, Random Forest, XGBoost
+### Community 143 - "decision"
+Cohesion: 0.40
+Nodes (5): decision, confidence_threshold, execution_authorized, max_data_age_hours, risk_gating_enabled
 
-### Community 121 - "GPU VRAM comparison on CPU"
-Cohesion: 0.50
-Nodes (4): GPU VRAM comparison on CPU, Logistic Regression, Random Forest, XGBoost
+### Community 144 - "features"
+Cohesion: 0.40
+Nodes (5): features, experiment_a, experiment_b, market_date_fallback, us10y_vintages
 
-### Community 122 - "Mean CPU inference time per test batch"
-Cohesion: 0.50
-Nodes (4): Logistic Regression, Mean CPU inference time per test batch, Random Forest, XGBoost
+### Community 145 - "mt5"
+Cohesion: 0.40
+Nodes (5): mt5, demo_only, dry_run_default, magic_number, symbol
 
-### Community 123 - "Pooled ROC curves for 1,200 observations per model"
-Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled ROC curves for 1,200 observations per model, Random Forest, XGBoost
+### Community 146 - "scripts"
+Cohesion: 0.40
+Nodes (5): scripts, build, dev, lint, preview
 
-### Community 124 - "Pooled reliability diagrams with 10 equal-width probability bins"
-Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled reliability diagrams with 10 equal-width probability bins, Random Forest, XGBoost
+### Community 147 - "6. Other Requirements"
+Cohesion: 0.40
+Nodes (5): 6.1 Data Management and Integrity, 6.2 Research Methodology and Decision Traceability, 6.3 Acceptance Criteria and Validation Strategy, 6.4 Out-of-Scope Clarification, 6. Other Requirements
 
-### Community 125 - "Accuracy comparison across experiments"
-Cohesion: 0.50
-Nodes (4): Accuracy comparison across experiments, Logistic Regression, Random Forest, XGBoost
+### Community 148 - "Classification Metrics Report"
+Cohesion: 0.40
+Nodes (4): Classification Metrics Report, Full metrics table, Graphs, Macro F1 definition
 
-### Community 126 - "Pooled confusion matrices for 1,200 observations per model"
-Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled confusion matrices for 1,200 observations per model, Random Forest, XGBoost
+### Community 149 - "Inference Time Report"
+Cohesion: 0.40
+Nodes (4): Aggregated results (pooled A + B, n = 1200), GPU inference, Graphs, Inference Time Report
 
-### Community 127 - "GPU VRAM comparison on CPU"
-Cohesion: 0.50
-Nodes (4): GPU VRAM comparison on CPU, Logistic Regression, Random Forest, XGBoost
+### Community 150 - "5. Model Implementations"
+Cohesion: 0.40
+Nodes (5): 5. Model Implementations, Logistic Regression, Random Forest, Scaling/imputation, XGBoost
 
-### Community 128 - "Mean CPU inference time per test batch"
-Cohesion: 0.50
-Nodes (4): Logistic Regression, Mean CPU inference time per test batch, Random Forest, XGBoost
+### Community 151 - "6. Hyperparameter Optimization (Part 4)"
+Cohesion: 0.40
+Nodes (5): 6. Hyperparameter Optimization (Part 4), Best Parameters (validation-selected), GPU vs CPU (XGBoost, Quadro T2000 4GB VRAM), Optimization Result, Search Spaces (small & controlled)
 
-### Community 129 - "Pooled ROC curves for 1,200 observations per model"
-Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled ROC curves for 1,200 observations per model, Random Forest, XGBoost
+### Community 152 - "Regime Definitions — D1 Gold Direction Prediction"
+Cohesion: 0.40
+Nodes (4): 1. Volatility Regimes, 2. Trend Regimes, 3. Combined Regimes (6 buckets), Regime Definitions — D1 Gold Direction Prediction
 
-### Community 130 - "Pooled reliability diagrams with 10 equal-width probability bins"
+### Community 153 - "exposure_multipliers"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled reliability diagrams with 10 equal-width probability bins, Random Forest, XGBoost
+Nodes (4): HIGH, LOW, MEDIUM, exposure_multipliers
 
-### Community 131 - "Accuracy comparison across experiments"
+### Community 154 - "React + TypeScript + Vite"
 Cohesion: 0.50
-Nodes (4): Accuracy comparison across experiments, Logistic Regression, Random Forest, XGBoost
+Nodes (3): Expanding the Oxlint configuration, React Compiler, React + TypeScript + Vite
 
-### Community 132 - "Mean prediction confidence across experiments"
+### Community 155 - "4.3 Technical Feature Generation and Feature Experiments"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Mean prediction confidence across experiments, Random Forest, XGBoost
+Nodes (4): 4.3.1 Description and Priority, 4.3.2 Stimulus/Response Sequences, 4.3.3 Functional Requirements, 4.3 Technical Feature Generation and Feature Experiments
 
-### Community 133 - "UP-class F1 comparison"
+### Community 156 - "4.4 Three-Day Direction Prediction and Model Selection"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Random Forest, UP-class F1 comparison, XGBoost
+Nodes (4): 4.4.1 Description and Priority, 4.4.2 Stimulus/Response Sequences, 4.4.3 Functional Requirements, 4.4 Three-Day Direction Prediction and Model Selection
 
-### Community 134 - "UP-class precision across experiments"
+### Community 157 - "4.5 Volatility Risk Estimation"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Random Forest, UP-class precision across experiments, XGBoost
+Nodes (4): 4.5.1 Description and Priority, 4.5.2 Stimulus/Response Sequences, 4.5.3 Functional Requirements, 4.5 Volatility Risk Estimation
 
-### Community 135 - "UP-class recall across experiments"
+### Community 158 - "4.6 Risk-Aware Trading Decision Engine"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Random Forest, UP-class recall across experiments, XGBoost
+Nodes (4): 4.6.1 Description and Priority, 4.6.2 Stimulus/Response Sequences, 4.6.3 Functional Requirements, 4.6 Risk-Aware Trading Decision Engine
 
-### Community 136 - "ROC AUC across experiments"
+### Community 159 - "4.7 Walk-Forward Backtesting and Strategy Evaluation"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Random Forest, ROC AUC across experiments, XGBoost
+Nodes (4): 4.7.1 Description and Priority, 4.7.2 Stimulus/Response Sequences, 4.7.3 Functional Requirements, 4.7 Walk-Forward Backtesting and Strategy Evaluation
 
-### Community 137 - "Pooled confidence distributions across 1,200 held-out observations per model"
+### Community 160 - "4.9 Frozen Inference and MT5 Demo Integration"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled confidence distributions across 1,200 held-out observations per model, Random Forest, XGBoost
+Nodes (4): 4.9.1 Description and Priority, 4.9.2 Stimulus/Response Sequences, 4.9.3 Functional Requirements, 4.9 Frozen Inference and MT5 Demo Integration
 
-### Community 138 - "Pooled correctness within confidence bins from confidence_metrics.csv"
+### Community 161 - "Confusion Matrix Report"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled correctness within confidence bins from confidence_metrics.csv, Random Forest, XGBoost
+Nodes (3): Confusion matrices (TP / FP / TN / FN), Confusion Matrix Report, Graphs
 
-### Community 139 - "Pooled reliability diagrams with 10 equal-width probability bins"
+### Community 163 - "7. Evaluation and Visualization Modules"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled reliability diagrams with 10 equal-width probability bins, Random Forest, XGBoost
+Nodes (4): 7. Evaluation and Visualization Modules, `model_evaluation_visuals/run_evaluation.py`, `models/evaluate_framework.py`, `models/generate_report.py`
 
-### Community 140 - "Pooled confusion matrices for 1,200 observations per model"
+### Community 164 - "10. Market-Regime Analysis (Part 7)"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Pooled confusion matrices for 1,200 observations per model, Random Forest, XGBoost
+Nodes (4): 10. Market-Regime Analysis (Part 7), Performance by Regime, Regime Definition, Regimes Observed in Test Data
 
-### Community 141 - "Mean CPU inference time per test batch"
+### Community 165 - "11. Explainability (Part 8)"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Mean CPU inference time per test batch, Random Forest, XGBoost
+Nodes (4): 11. Explainability (Part 8), Feature Importance (Random Forest, G6 combined), Feature Importance (XGBoost, G6 combined), Interpretation
 
-### Community 142 - "Inference throughput on CPU"
+### Community 166 - "3. Audit Findings (Part 1)"
 Cohesion: 0.50
-Nodes (4): Inference throughput on CPU, Logistic Regression, Random Forest, XGBoost
+Nodes (4): 3. Audit Findings (Part 1), Baseline Discrepancy — Explained, What Is Correct, What Is Incorrect / Problematic
 
-### Community 143 - "Macro F1 across experiments"
+### Community 167 - "5. Feature-Engineering Experiments (Part 3)"
 Cohesion: 0.50
-Nodes (4): Logistic Regression, Macro F1 across experiments, Random Forest, XGBoost
+Nodes (4): 5. Feature-Engineering Experiments (Part 3), Correlation Analysis, Feature Groups Constructed, Leakage Validation
 
-### Community 144 - "Logistic Regression macro F1 evaluation"
+### Community 168 - "8. Walk-Forward Validation (Part 6)"
 Cohesion: 0.50
-Nodes (4): DOWN F1 0.447, Logistic Regression macro F1 evaluation, Pooled A+B macro F1 0.506, UP F1 0.565
+Nodes (4): 8. Walk-Forward Validation (Part 6), Final Validation Results (Configuration A, frozen Part 4 parameters), Fold Structure, Methodology
 
-### Community 145 - "Random Forest macro F1 evaluation"
-Cohesion: 0.50
-Nodes (4): DOWN F1 0.463, Pooled A+B macro F1 0.517, Random Forest macro F1 evaluation, UP F1 0.570
-
-### Community 146 - "XGBoost macro F1 evaluation"
-Cohesion: 0.50
-Nodes (4): DOWN F1 0.434, Pooled A+B macro F1 0.531, UP F1 0.628, XGBoost macro F1 evaluation
-
-### Community 147 - "GPU VRAM comparison"
-Cohesion: 0.50
-Nodes (4): All models executed on CPU, GPU VRAM comparison, Per-process VRAM unavailable, XGBoost histogram tree method
-
-### Community 148 - "UP class precision"
-Cohesion: 0.50
-Nodes (4): Pooled Logistic Regression 0.629, Pooled Random Forest 0.641, Pooled XGBoost 0.642, UP class precision
-
-### Community 149 - "UP class recall"
-Cohesion: 0.50
-Nodes (4): Pooled Logistic Regression 0.514, Pooled Random Forest 0.514, Pooled XGBoost 0.614, UP class recall
-
-### Community 150 - "Pooled ROC comparison on 1200 observations per model"
-Cohesion: 0.50
-Nodes (4): Logistic Regression AUC 0.5180, Pooled ROC comparison on 1200 observations per model, Random Forest AUC 0.5488, XGBoost AUC 0.5370
-
-### Community 151 - "Feature group ablation by balanced accuracy"
-Cohesion: 0.50
-Nodes (4): Feature group ablation by balanced accuracy, Random reference 0.5, Seven feature configurations for three classifiers, Technical-only reference
-
-### Community 152 - "Best configuration balanced accuracy by fold"
-Cohesion: 0.50
-Nodes (4): Best configuration balanced accuracy by fold, Logistic Regression technical only leads fold 2, Random Forest technical momentum volatility, XGBoost technical volatility leads fold 1
-
-### Community 153 - "Feature group ablation by ROC AUC"
-Cohesion: 0.50
-Nodes (4): Feature group ablation by ROC AUC, Random reference 0.5, Seven feature configurations for three classifiers, Technical-only reference
-
-### Community 154 - "Aggregate confusion matrices for seven models"
-Cohesion: 0.50
-Nodes (4): Aggregate confusion matrices for seven models, Always UP predicts 370 true positives and 230 false positives, Random Forest predicts 134 true negatives and 180 true positives, XGBoost predicts 113 true negatives and 205 true positives
-
-### Community 155 - "Six evaluation metrics across seven models"
-Cohesion: 0.50
-Nodes (4): Always UP leads raw accuracy, Random Forest leads balanced accuracy, Random Forest leads ROC AUC, Six evaluation metrics across seven models
-
-### Community 156 - "Summary of Comparability"
-Cohesion: 0.50
-Nodes (4): Dael (2026), Study, Summary of Comparability, Yadav (2026)
-
-### Community 157 - "Research 4 — Foroutan & Lahmiri (2024)"
-Cohesion: 0.50
-Nodes (4): Gold result, Horizon, Prediction task, Research 4 — Foroutan & Lahmiri (2024)
-
-### Community 158 - "Original versus G6 accuracy"
-Cohesion: 0.50
-Nodes (4): Logistic Regression 0.510 to 0.487, Original versus G6 accuracy, Random Forest 0.528 to 0.490, XGBoost 0.525 to 0.483
-
-### Community 159 - "Original versus G6 balanced accuracy"
-Cohesion: 0.50
-Nodes (4): Logistic Regression 0.520 to 0.533, Original versus G6 balanced accuracy, Random Forest 0.547 to 0.484, XGBoost 0.522 to 0.490
-
-### Community 160 - "Original versus G6 Brier score"
-Cohesion: 0.50
-Nodes (4): Logistic Regression 0.251 to 0.289, Original versus G6 Brier score, Random Forest 0.250 to 0.254, XGBoost 0.262 to 0.300
-
-### Community 161 - "Original versus G6 macro F1"
-Cohesion: 0.50
-Nodes (4): Logistic Regression 0.499 to 0.474, Original versus G6 macro F1, Random Forest 0.516 to 0.442, XGBoost 0.510 to 0.453
-
-### Community 162 - "Original versus G6 MCC"
-Cohesion: 0.50
-Nodes (4): Logistic Regression 0.040 to 0.068, Original versus G6 MCC, Random Forest 0.099 to minus 0.016, XGBoost 0.044 to minus 0.021
-
-### Community 163 - "Original versus G6 ROC AUC"
-Cohesion: 0.50
-Nodes (4): Logistic Regression 0.548 to 0.511, Original versus G6 ROC AUC, Random Forest 0.561 to 0.519, XGBoost 0.540 to about 0.505
-
-### Community 165 - "Logistic Regression process memory"
+### Community 181 - "14. Final Conclusion"
 Cohesion: 0.67
-Nodes (3): Evaluation and training means over zero folds, GPU VRAM inapplicable for CPU model, Logistic Regression process memory
+Nodes (3): 14. Final Conclusion, Final Verdict, Summary Table
 
-### Community 166 - "Random Forest process memory"
+### Community 182 - "2. Existing Model Performance (Original Pipeline)"
 Cohesion: 0.67
-Nodes (3): Evaluation and training means over zero folds, GPU VRAM inapplicable for CPU model, Random Forest process memory
+Nodes (3): 2. Existing Model Performance (Original Pipeline), Always-UP Baseline (reference), Original Models on G1 Technical Features (31 features)
 
-### Community 167 - "XGBoost process memory"
+### Community 183 - "4. Data and Target Verification (Parts 1-2)"
 Cohesion: 0.67
-Nodes (3): Evaluation and training means over zero folds, GPU VRAM inapplicable for CPU execution, XGBoost process memory
+Nodes (3): 4. Data and Target Verification (Parts 1-2), Data Quality, Target Definition
 
-### Community 168 - "Logistic Regression pooled ROC"
+### Community 184 - "7. Ablation Experiments (Part 5)"
 Cohesion: 0.67
-Nodes (3): AUC 0.5180 on 1200 observations, Logistic Regression pooled ROC, Random classifier reference
+Nodes (3): 7. Ablation Experiments (Part 5), Feature Group Contribution, Feature Group Contribution Summary
 
-### Community 169 - "Random Forest pooled ROC"
+### Community 185 - "9. Statistical Significance (Part 6)"
 Cohesion: 0.67
-Nodes (3): AUC 0.5488 on 1200 observations, Random classifier reference, Random Forest pooled ROC
-
-### Community 170 - "XGBoost pooled ROC"
-Cohesion: 0.67
-Nodes (3): AUC 0.5370 on 1200 observations, Random classifier reference, XGBoost pooled ROC
-
-### Community 171 - "10. What Needs Fixing (Prioritized)"
-Cohesion: 0.67
-Nodes (3): 10. What Needs Fixing (Prioritized), experiment_B_config.json, preprocess/
-
-### Community 173 - "Accuracy by fold for seven models"
-Cohesion: 0.67
-Nodes (3): Accuracy by fold for seven models, Always DOWN lowest on all three folds, Always UP leads on all three folds
-
-### Community 174 - "Balanced accuracy by fold for seven models"
-Cohesion: 0.67
-Nodes (3): Always UP and always DOWN both score 0.5 across folds, Balanced accuracy by fold for seven models, Random Forest leads folds 1 and 2
-
-### Community 175 - "confusion_metrics.py"
-Cohesion: 0.27
-Nodes (12): as_int_arrays(), build_metric_rows(), compute_metrics(), _draw_cm(), _grouped_bar(), load_predictions(), main(), plot_combined_confusion_matrices() (+4 more)
-
-### Community 176 - "Feature Quality Report — D1 Gold Direction Prediction"
-Cohesion: 0.67
-Nodes (3): 3. Zero-Variance / Near-Constant Features, 4. Data Quality Notes, Feature Quality Report — D1 Gold Direction Prediction
-
-### Community 177 - "GPU vs CPU (XGBoost, Quadro T2000 4GB VRAM)"
-Cohesion: 0.67
-Nodes (3): GPU vs CPU (XGBoost, Quadro T2000 4GB VRAM), Prediction time, Training time
-
-### Community 178 - "Balanced accuracy by regime"
-Cohesion: 0.67
-Nodes (3): Balanced accuracy by regime, Logistic Regression strongest in HIGH STRONG_DOWN, XGBoost weakest in LOW STRONG_DOWN
-
-### Community 179 - "Observations by regime for pooled Logistic Regression folds"
-Cohesion: 0.67
-Nodes (3): HIGH STRONG_DOWN most frequent, LOW STRONG_DOWN least frequent, Observations by regime for pooled Logistic Regression folds
-
-### Community 180 - "ROC AUC by regime for three models"
-Cohesion: 0.67
-Nodes (3): Random Forest highest in LOW STRONG_DOWN, ROC AUC by regime for three models, XGBoost highest in HIGH STRONG_DOWN
-
-### Community 181 - "Original versus G6 on six test metrics"
-Cohesion: 0.67
-Nodes (3): All three models lose accuracy and ROC AUC, Logistic Regression gains balanced accuracy and MCC, Original versus G6 on six test metrics
-
-### Community 182 - "Tree model feature importance"
-Cohesion: 0.67
-Nodes (3): ROC 5 and log momentum 5 lead XGBoost gain, Tree model feature importance, US10Y leads Random Forest impurity importance
-
-### Community 183 - "Fold level metrics across three classifiers"
-Cohesion: 0.67
-Nodes (3): Fold level metrics across three classifiers, Logistic Regression balanced accuracy rises across folds, Random Forest ROC AUC peaks in fold 1
-
-### Community 184 - "Regime performance by balanced accuracy"
-Cohesion: 0.67
-Nodes (3): Logistic Regression and XGBoost strongest in HIGH STRONG_DOWN, Random Forest near 0.5 across regimes, Regime performance by balanced accuracy
-
-## Ambiguous Edges - Review These
-- `Experiment B (External Indicators)` → `FRED API (St. Louis Fed)`  [AMBIGUOUS]
-  EXPERIMENT_B_VERIFICATION_REPORT.md · relation: shares_data_with
-- `Experiment B (External Indicators)` → `US10Y (10-Year Treasury Yield)`  [AMBIGUOUS]
-  EXPERIMENT_B_VERIFICATION_REPORT.md · relation: shares_data_with
+Nodes (3): 9. Statistical Significance (Part 6), Interpretation, Tests Performed (6 total, Holm-Bonferroni corrected)
 
 ## Knowledge Gaps
-- **1109 isolated node(s):** `fyp-1`, `3. Best Feature Group per Model (by balanced accuracy)`, `4. Feature Group Contribution Analysis`, `5. Feature Importance (tree-based models)`, `6. Consistency Across Folds` (+1104 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1431 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **32 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **1 isolated node(s):** `fyp-1`
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 1288 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **31 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `c. Existing evaluation scripts and metrics` connect `Evaluation Inventory` to `Project Inspection Report — D1 Gold Trading FYP`, `outputs/results/pooled_predictions.joblib`, `run_walk_forward_experiment_b()`, `Experiment-specific result CSVs`, `evaluate.py`, `models.py`?**
-  _High betweenness centrality (0.060) - this node is a cross-community bridge._
-- **What connects `fyp-1`, `3. Best Feature Group per Model (by balanced accuracy)`, `4. Feature Group Contribution Analysis` to the rest of the system?**
-  _1109 weakly-connected nodes found - possible documentation gaps or missing edges._
-- **Should `optimize.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.12962962962962962 - nodes in this community are weakly interconnected._
-- **Why does `Project Inspection — D1 Gold Trading Decision-Support System` connect `Project Inspection — D1 Gold Trading Decision-Support System` to `Pipeline stages`, `9. What Is Incorrect / Problematic`, `Walk-forward configuration (evaluate_framework.py / models/train_d1.py)`, `Feature list (TECH_FEATURES, 31 columns)`, `10. What Needs Fixing (Prioritized)`, `Experiment A (aggregate_results_A.csv) — mean across 3 folds`, `evaluate.py`, `External features (EXT_FEATURES, 14 columns — us10y absent in practice)`, `run_evaluation.py`?**
-  _High betweenness centrality (0.045) - this node is a cross-community bridge._
-- **Should `baseline_evaluation.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.11612903225806452 - nodes in this community are weakly interconnected._
-
-### Low-confidence Hints
-_AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._
-
-- **What is the exact relationship between `Experiment B (External Indicators)` and `FRED API (St. Louis Fed)`?**
-  _Edge tagged AMBIGUOUS (relation: shares_data_with) - confidence is low._
-- **What is the exact relationship between `Experiment B (External Indicators)` and `US10Y (10-Year Treasury Yield)`?**
-  _Edge tagged AMBIGUOUS (relation: shares_data_with) - confidence is low._
+- **Why does `cmd_web()` connect `cmd_web` to `run_improvement.py`, `inference_time_monitor.py`, `collect_us10y_vintages.py`, `run_project.py`?**
+  _High betweenness centrality (0.108) - this node is a cross-community bridge._
+- **Are the 6 inferred relationships involving `build_features()` (e.g. with `Layer 2 — Preprocessing & Feature Engineering` and `Pipeline stages`) actually correct?**
+  _`build_features()` has 6 INFERRED edges - model-reasoned connections that need verification._
+- **What connects `fyp-1` to the rest of the system?**
+  _1 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `pandas` be split into smaller, more focused modules?**
+  _Cohesion score 0.08144796380090498 - nodes in this community are weakly interconnected._
+- **Why does `6. Automation & Startup Scripts` connect `cmd_web` to `DEXTER Web UI/UX Enhancement & System Verification Report`?**
+  _High betweenness centrality (0.107) - this node is a cross-community bridge._
+- **Should `preprocess.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.07826694619147449 - nodes in this community are weakly interconnected._
+- **Should `bridge.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.09206349206349207 - nodes in this community are weakly interconnected._

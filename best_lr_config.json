@@ -1,0 +1,335 @@
+{
+  "model": "logreg",
+  "metadata": {
+    "seed": 42,
+    "cutoff_utc": "2026-01-01",
+    "threads": 2,
+    "pilot_trials": 10,
+    "max_trials": 50,
+    "family_seconds": 480.0,
+    "stopping_patience": 25,
+    "prune_margin": 0.04,
+    "input_sha256": {
+      "outputs\\feature_selection\\candidate_features_A.csv": "d9fb9ed7fc4edcc5dd55bee8d803443e9e45dd7c42643c5c4b81a250725094ca",
+      "outputs\\feature_selection\\candidate_features_B.csv": "82addf50910b84f6a4d4f4ff19591205bcd899ead088cb533f5f7cc250652925"
+    },
+    "versions": {
+      "numpy": "2.5.4",
+      "pandas": "3.0.6",
+      "scikit-learn": "1.9.1",
+      "xgboost": "3.4.1",
+      "scipy": "1.18.1",
+      "matplotlib": "3.11.2",
+      "threadpoolctl": "3.8.0"
+    }
+  },
+  "budget": {
+    "trials_per_study": 50,
+    "pilot_seconds": 20.680363899999747,
+    "projected_seconds": 103.40181949999874,
+    "inner_pilot_improvement": true
+  },
+  "experiments": {
+    "A": {
+      "features": [
+        "ret_log_1",
+        "ret_pct_1",
+        "ret_log_lag1",
+        "ret_log_lag2",
+        "ret_log_lag3",
+        "ret_log_lag4",
+        "ret_log_lag5",
+        "mom_3",
+        "mom_5",
+        "mom_10",
+        "mom_20",
+        "close_sma5_ratio",
+        "close_sma10_ratio",
+        "close_sma20_ratio",
+        "close_sma50_ratio",
+        "sma5_sma20_ratio",
+        "sma20_sma50_ratio",
+        "rsi_14",
+        "macd",
+        "macd_signal",
+        "macd_hist",
+        "atr_14_pct",
+        "vol_5",
+        "vol_10",
+        "vol_20",
+        "range_pct",
+        "body_pct",
+        "upper_wick_pct",
+        "lower_wick_pct",
+        "tickvol_z20",
+        "dow"
+      ],
+      "outer_policy_metrics": {
+        "default": {
+          "mean_balanced_accuracy": 0.4866674046496198,
+          "mean_log_loss": 0.7140146424575634
+        },
+        "optimized": {
+          "mean_balanced_accuracy": 0.4831700182685404,
+          "mean_log_loss": 0.7072573302638974
+        }
+      },
+      "latest_fold_configuration": {
+        "fold": 3,
+        "trial": 15,
+        "params": {
+          "tol": 0.001,
+          "scaler": "robust",
+          "max_iter": 2500,
+          "class_weight": "balanced",
+          "C": 0.001,
+          "solver": "saga",
+          "penalty": "elasticnet",
+          "l1_ratio": 0.15
+        },
+        "boosting_rounds": null,
+        "train_start": "2019-03-27",
+        "train_end": "2023-12-08",
+        "val_start": "2023-12-14",
+        "val_end": "2024-08-19",
+        "mean_inner_balanced_accuracy": 0.5,
+        "mean_inner_log_loss": 0.7055724521732867,
+        "outer_balanced_accuracy": 0.5
+      },
+      "nested_fold_configurations": [
+        {
+          "fold": 1,
+          "trial": 19,
+          "params": {
+            "tol": 0.001,
+            "scaler": "standard",
+            "max_iter": 5000,
+            "class_weight": "balanced",
+            "C": 10.0,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.15
+          },
+          "boosting_rounds": null,
+          "train_start": "2019-03-27",
+          "train_end": "2022-08-02",
+          "val_start": "2022-08-08",
+          "val_end": "2023-04-12",
+          "mean_inner_balanced_accuracy": 0.5419230308887204,
+          "mean_inner_log_loss": 0.7007165161642075,
+          "outer_balanced_accuracy": 0.49542842215256006
+        },
+        {
+          "fold": 2,
+          "trial": 36,
+          "params": {
+            "tol": 0.0001,
+            "scaler": "robust",
+            "max_iter": 5000,
+            "class_weight": "balanced",
+            "C": 1.0,
+            "solver": "liblinear",
+            "penalty": "l2"
+          },
+          "boosting_rounds": null,
+          "train_start": "2019-03-27",
+          "train_end": "2023-04-06",
+          "val_start": "2023-04-13",
+          "val_end": "2023-12-13",
+          "mean_inner_balanced_accuracy": 0.5103670323928945,
+          "mean_inner_log_loss": 0.7161933571852486,
+          "outer_balanced_accuracy": 0.45408163265306123
+        },
+        {
+          "fold": 3,
+          "trial": 15,
+          "params": {
+            "tol": 0.001,
+            "scaler": "robust",
+            "max_iter": 2500,
+            "class_weight": "balanced",
+            "C": 0.001,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.15
+          },
+          "boosting_rounds": null,
+          "train_start": "2019-03-27",
+          "train_end": "2023-12-08",
+          "val_start": "2023-12-14",
+          "val_end": "2024-08-19",
+          "mean_inner_balanced_accuracy": 0.5,
+          "mean_inner_log_loss": 0.7055724521732867,
+          "outer_balanced_accuracy": 0.5
+        }
+      ]
+    },
+    "B": {
+      "features": [
+        "ret_log_1",
+        "ret_pct_1",
+        "ret_log_lag1",
+        "ret_log_lag2",
+        "ret_log_lag3",
+        "ret_log_lag4",
+        "ret_log_lag5",
+        "mom_3",
+        "mom_5",
+        "mom_10",
+        "mom_20",
+        "close_sma5_ratio",
+        "close_sma10_ratio",
+        "close_sma20_ratio",
+        "close_sma50_ratio",
+        "sma5_sma20_ratio",
+        "sma20_sma50_ratio",
+        "rsi_14",
+        "macd",
+        "macd_signal",
+        "macd_hist",
+        "atr_14_pct",
+        "vol_5",
+        "vol_10",
+        "vol_20",
+        "range_pct",
+        "body_pct",
+        "upper_wick_pct",
+        "lower_wick_pct",
+        "tickvol_z20",
+        "dow",
+        "dxy_ret1",
+        "dxy_ret5",
+        "vix_level",
+        "vix_chg1",
+        "vix_chg5",
+        "us10y_level",
+        "us10y_chg1",
+        "us10y_chg5",
+        "spx_ret1",
+        "spx_ret5",
+        "silver_ret1",
+        "silver_ret5",
+        "gold_silver_ratio",
+        "gold_silver_ratio_chg5"
+      ],
+      "outer_policy_metrics": {
+        "default": {
+          "mean_balanced_accuracy": 0.4618169249933557,
+          "mean_log_loss": 0.7153874081305404
+        },
+        "optimized": {
+          "mean_balanced_accuracy": 0.49568743380319735,
+          "mean_log_loss": 0.8046527005532846
+        }
+      },
+      "latest_fold_configuration": {
+        "fold": 3,
+        "trial": 15,
+        "params": {
+          "tol": 0.001,
+          "scaler": "robust",
+          "max_iter": 2500,
+          "class_weight": "balanced",
+          "C": 0.001,
+          "solver": "saga",
+          "penalty": "elasticnet",
+          "l1_ratio": 0.15
+        },
+        "boosting_rounds": null,
+        "train_start": "2019-03-27",
+        "train_end": "2023-12-08",
+        "val_start": "2023-12-14",
+        "val_end": "2024-08-19",
+        "mean_inner_balanced_accuracy": 0.5,
+        "mean_inner_log_loss": 0.7055724521732867,
+        "outer_balanced_accuracy": 0.5
+      },
+      "nested_fold_configurations": [
+        {
+          "fold": 1,
+          "trial": 14,
+          "params": {
+            "tol": 0.0001,
+            "scaler": "standard",
+            "max_iter": 5000,
+            "class_weight": "balanced",
+            "C": 10.0,
+            "solver": "liblinear",
+            "penalty": "l1"
+          },
+          "boosting_rounds": null,
+          "train_start": "2019-03-27",
+          "train_end": "2022-08-02",
+          "val_start": "2022-08-08",
+          "val_end": "2023-04-12",
+          "mean_inner_balanced_accuracy": 0.559865683949628,
+          "mean_inner_log_loss": 0.7064542218203516,
+          "outer_balanced_accuracy": 0.48752612330198536
+        },
+        {
+          "fold": 2,
+          "trial": 9,
+          "params": {
+            "tol": 0.0003,
+            "scaler": "standard",
+            "max_iter": 2500,
+            "class_weight": null,
+            "C": 10.0,
+            "solver": "saga",
+            "penalty": "l2"
+          },
+          "boosting_rounds": null,
+          "train_start": "2019-03-27",
+          "train_end": "2023-04-06",
+          "val_start": "2023-04-13",
+          "val_end": "2023-12-13",
+          "mean_inner_balanced_accuracy": 0.5115804597701149,
+          "mean_inner_log_loss": 1.0085109305928186,
+          "outer_balanced_accuracy": 0.49953617810760664
+        },
+        {
+          "fold": 3,
+          "trial": 15,
+          "params": {
+            "tol": 0.001,
+            "scaler": "robust",
+            "max_iter": 2500,
+            "class_weight": "balanced",
+            "C": 0.001,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.15
+          },
+          "boosting_rounds": null,
+          "train_start": "2019-03-27",
+          "train_end": "2023-12-08",
+          "val_start": "2023-12-14",
+          "val_end": "2024-08-19",
+          "mean_inner_balanced_accuracy": 0.5,
+          "mean_inner_log_loss": 0.7055724521732867,
+          "outer_balanced_accuracy": 0.5
+        }
+      ]
+    }
+  },
+  "default_configuration": {
+    "params": {
+      "C": 0.1,
+      "class_weight": "balanced",
+      "dual": false,
+      "fit_intercept": true,
+      "intercept_scaling": 1,
+      "l1_ratio": 0.0,
+      "max_iter": 2000,
+      "n_jobs": null,
+      "penalty": "deprecated",
+      "random_state": 42,
+      "solver": "lbfgs",
+      "tol": 0.0001,
+      "verbose": 0,
+      "warm_start": false
+    },
+    "scaler": "standard",
+    "calibration": "chronological_isotonic"
+  }
+}

@@ -30,7 +30,7 @@ def test_api_model_info_endpoint():
     assert res["feature_count"] == 31
 
 
-def test_api_signal_latest_endpoint():
+def test_api_signal_latest_endpoint(development_api):
     res = api_module.signal_latest(equity=10000.0)
     assert isinstance(res, dict)
     assert "final_decision" in res
@@ -57,10 +57,13 @@ def test_api_research_metrics_endpoint():
         assert "experiment" in item
         assert "model" in item
         assert "accuracy" in item
+        assert "precision" in item
+        assert "recall" in item
+        assert "f1" in item
         assert "roc_auc" in item
 
 
-def test_api_ohlc_endpoint():
+def test_api_ohlc_endpoint(development_api):
     res = api_module.data_ohlc(limit=50)
     assert not isinstance(res, JSONResponse)
     assert isinstance(res, list)
@@ -71,7 +74,7 @@ def test_api_ohlc_endpoint():
         assert key in first
 
 
-def test_api_indicators_endpoint():
+def test_api_indicators_endpoint(development_api):
     res = api_module.data_indicators(limit=50)
     assert not isinstance(res, JSONResponse)
     assert isinstance(res, list)
@@ -82,7 +85,7 @@ def test_api_indicators_endpoint():
     assert "vol_20" in first
 
 
-def test_api_external_endpoint():
+def test_api_external_endpoint(development_api):
     res = api_module.data_external(limit=50)
     assert not isinstance(res, JSONResponse)
     assert isinstance(res, list)
@@ -160,7 +163,11 @@ def test_api_shap_endpoint():
     assert len(res["images"]) > 0
 
 
-def test_api_fresh_holdout_endpoint():
+def test_api_fresh_holdout_endpoint(monkeypatch, tmp_path):
+    path = tmp_path / 'out' / 'fresh_holdout' / 'fresh_holdout_results.csv'
+    path.parent.mkdir(parents=True)
+    path.write_text('model,accuracy\nlogreg,0.5\n', encoding='utf-8')
+    monkeypatch.setattr(api_module, 'ROOT', tmp_path)
     res = api_module.data_fresh_holdout()
     assert not isinstance(res, JSONResponse)
     assert isinstance(res, list)

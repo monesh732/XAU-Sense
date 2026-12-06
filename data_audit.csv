@@ -1,0 +1,251 @@
+stage,scope,measure,value,unit
+before,XAUUSD H1,rows,41323,count
+before,XAUUSD H1,start,2019-01-02 06:00,broker time
+before,XAUUSD H1,end,2025-12-31 23:00,broker time
+before,XAUUSD H1,missing_cells,0,count
+before,XAUUSD H1,duplicate_timestamps,0,count
+before,XAUUSD H1,invalid_ohlc_geometry_or_nonpositive,0,count
+before,XAUUSD H1,infinite_numeric_cells,0,count
+before,XAUUSD H1,zero_real_volume_rows,41323,count
+before,XAUUSD H1,negative_activity_rows,0,count
+before,XAUUSD D1,rows,1807,count
+before,XAUUSD D1,missing_weekdays,19,count
+before,A,eligible_rows,1755,count
+before,A,features,31,count
+before,A,up,975,count
+before,A,down,780,count
+before,A,nan_inputs,0,count
+before,A,inf_inputs,0,count
+before,B,eligible_rows,1755,count
+before,B,features,45,count
+before,B,up,975,count
+before,B,down,780,count
+before,B,nan_inputs,0,count
+before,B,inf_inputs,0,count
+before,dxy,source_rows,1762,count
+before,dxy,source_missing_values,0,count
+before,dxy,source_infinite_values,0,count
+before,dxy,source_duplicate_observation_dates,0,count
+before,dxy,source_min_date,2019-01-02,date
+before,dxy,source_max_date,2025-12-31,date
+before,dxy,d1_unmatched,1,count
+before,dxy,repeated_observation,45,count
+before,dxy,maximum_observation_age,4.916666666666667,calendar days since observation-date UTC midnight
+before,dxy,observation_age_gt_5d,0,count
+before,dxy,release_after_close,0,count
+before,vix,source_rows,1760,count
+before,vix,source_missing_values,0,count
+before,vix,source_infinite_values,0,count
+before,vix,source_duplicate_observation_dates,0,count
+before,vix,source_min_date,2019-01-02,date
+before,vix,source_max_date,2025-12-31,date
+before,vix,d1_unmatched,1,count
+before,vix,repeated_observation,47,count
+before,vix,maximum_observation_age,4.916666666666667,calendar days since observation-date UTC midnight
+before,vix,observation_age_gt_5d,0,count
+before,vix,release_after_close,0,count
+before,us10y,source_rows,1750,count
+before,us10y,source_missing_values,0,count
+before,us10y,source_infinite_values,0,count
+before,us10y,source_duplicate_observation_dates,0,count
+before,us10y,source_min_date,2019-01-02,date
+before,us10y,source_max_date,2025-12-31,date
+before,us10y,d1_unmatched,2,count
+before,us10y,repeated_observation,414,count
+before,us10y,maximum_observation_age,5.916666666666667,calendar days since observation-date UTC midnight
+before,us10y,observation_age_gt_5d,56,count
+before,us10y,release_after_close,0,count
+before,spx,source_rows,1760,count
+before,spx,source_missing_values,0,count
+before,spx,source_infinite_values,0,count
+before,spx,source_duplicate_observation_dates,0,count
+before,spx,source_min_date,2019-01-02,date
+before,spx,source_max_date,2025-12-31,date
+before,spx,d1_unmatched,1,count
+before,spx,repeated_observation,47,count
+before,spx,maximum_observation_age,4.916666666666667,calendar days since observation-date UTC midnight
+before,spx,observation_age_gt_5d,0,count
+before,spx,release_after_close,0,count
+before,silver,source_rows,1762,count
+before,silver,source_missing_values,0,count
+before,silver,source_infinite_values,0,count
+before,silver,source_duplicate_observation_dates,0,count
+before,silver,source_min_date,2019-01-02,date
+before,silver,source_max_date,2025-12-31,date
+before,silver,d1_unmatched,1,count
+before,silver,repeated_observation,45,count
+before,silver,maximum_observation_age,4.916666666666667,calendar days since observation-date UTC midnight
+before,silver,observation_age_gt_5d,0,count
+before,silver,release_after_close,0,count
+after,XAUUSD H1,rows,41323,count
+after,XAUUSD H1,dropped_by_cleaning,0,count
+after,XAUUSD H1,duplicate_timestamps,0,count
+after,XAUUSD H1,infinite_numeric_cells,0,count
+after,XAUUSD D1,rows,1807,count
+after,XAUUSD D1,missing_weekdays,19,count
+after,XAUUSD D1,short_sessions,0,count
+after,XAUUSD D1,rows_with_corrected_close_utc,183,count
+after,XAUUSD D1,first_close,2019-01-02T22:00:00+00:00,UTC
+after,XAUUSD D1,last_close,2025-12-31T22:00:00+00:00,UTC
+after,XAUUSD D1,absolute_daily_returns_ge_4pct_kept,5,count
+after,XAUUSD D1,max_daily_return,0.046985615728006414,fraction
+after,XAUUSD D1,min_daily_return,-0.056736749177603185,fraction
+after,dxy,usable_release_events,1762,count
+after,dxy,unique_observation_dates,1762,count
+after,dxy,observations_changed_vs_legacy,0,count
+after,dxy,d1_unmatched,1,count
+after,dxy,repeated_observation,45,count
+after,dxy,maximum_observation_age,4.916666666666667,calendar days since observation-date UTC midnight
+after,dxy,observation_age_gt_5d,0,count
+after,dxy,release_after_close,0,count
+after,dxy,observation_date_next_ny_day,1762,count
+after,vix,usable_release_events,1760,count
+after,vix,unique_observation_dates,1760,count
+after,vix,observations_changed_vs_legacy,0,count
+after,vix,d1_unmatched,1,count
+after,vix,repeated_observation,47,count
+after,vix,maximum_observation_age,4.916666666666667,calendar days since observation-date UTC midnight
+after,vix,observation_age_gt_5d,0,count
+after,vix,release_after_close,0,count
+after,vix,observation_date_next_ny_day,1760,count
+after,us10y,usable_release_events,1751,count
+after,us10y,unique_observation_dates,1749,count
+after,us10y,observations_changed_vs_legacy,430,count
+after,us10y,d1_unmatched,2,count
+after,us10y,repeated_observation,80,count
+after,us10y,maximum_observation_age,7.916666666666667,calendar days since observation-date UTC midnight
+after,us10y,observation_age_gt_5d,131,count
+after,us10y,release_after_close,0,count
+after,us10y,vintage_date_next_ny_day,1751,count
+after,spx,usable_release_events,1760,count
+after,spx,unique_observation_dates,1760,count
+after,spx,observations_changed_vs_legacy,0,count
+after,spx,d1_unmatched,1,count
+after,spx,repeated_observation,47,count
+after,spx,maximum_observation_age,4.916666666666667,calendar days since observation-date UTC midnight
+after,spx,observation_age_gt_5d,0,count
+after,spx,release_after_close,0,count
+after,spx,observation_date_next_ny_day,1760,count
+after,silver,usable_release_events,1762,count
+after,silver,unique_observation_dates,1762,count
+after,silver,observations_changed_vs_legacy,0,count
+after,silver,d1_unmatched,1,count
+after,silver,repeated_observation,45,count
+after,silver,maximum_observation_age,4.916666666666667,calendar days since observation-date UTC midnight
+after,silver,observation_age_gt_5d,0,count
+after,silver,release_after_close,0,count
+after,silver,observation_date_next_ny_day,1762,count
+before,us10y,used_before_alfred_vintage_day,45,count
+before,us10y,used_before_conservative_vintage_cutoff,430,count
+before,us10y,value_differs_from_version_available_at_legacy_close,2,count
+after,A,eligible_rows,1755,count
+after,A,features,31,count
+after,A,up,975,count
+after,A,down,780,count
+after,A,nan_inputs,0,count
+after,A,inf_inputs,0,count
+after,B,changed_feature_us10y_level,386,count
+after,B,changed_feature_us10y_chg1,683,count
+after,B,changed_feature_us10y_chg5,477,count
+after,B,eligible_rows,1755,count
+after,B,features,45,count
+after,B,up,975,count
+after,B,down,780,count
+after,B,nan_inputs,0,count
+after,B,inf_inputs,0,count
+after,A/logreg,mean_train_accuracy,0.5688427332767846,fraction or loss
+after,A/logreg,std_train_accuracy,0.015199303472752007,fraction or loss
+after,A/logreg,mean_val_accuracy,0.49904761904761896,fraction or loss
+after,A/logreg,std_val_accuracy,0.08596787882968958,fraction or loss
+after,A/logreg,mean_val_balanced_accuracy,0.4914528688270187,fraction or loss
+after,A/logreg,std_val_balanced_accuracy,0.029203216119597253,fraction or loss
+after,A/logreg,mean_val_log_loss,0.7201308567683085,fraction or loss
+after,A/logreg,std_val_log_loss,0.025760958400767742,fraction or loss
+after,A/logreg,mean_val_roc_auc,0.4684078170630524,fraction or loss
+after,A/logreg,std_val_roc_auc,0.06276212529486083,fraction or loss
+after,A/logreg,mean_test_balanced_accuracy,0.506899505877158,fraction or loss
+after,A/logreg,std_test_balanced_accuracy,0.06415075023745366,fraction or loss
+after,A/logreg,mean_test_log_loss,0.7049451907051166,fraction or loss
+after,A/logreg,std_test_log_loss,0.03653035487030539,fraction or loss
+after,A/logreg,val_balanced_accuracy_delta_vs_part1_shipped,-0.0052767894999812825,fraction
+after,A/logreg,val_balanced_accuracy_delta_vs_part1_temporal,1.8707257964933888e-14,fraction
+after,A/rf,mean_train_accuracy,0.6459158623550393,fraction or loss
+after,A/rf,std_train_accuracy,0.02631523774829711,fraction or loss
+after,A/rf,mean_val_accuracy,0.4723809523809524,fraction or loss
+after,A/rf,std_val_accuracy,0.08672420905015019,fraction or loss
+after,A/rf,mean_val_balanced_accuracy,0.46796639879731083,fraction or loss
+after,A/rf,std_val_balanced_accuracy,0.05729480734476589,fraction or loss
+after,A/rf,mean_val_log_loss,0.7167703284281286,fraction or loss
+after,A/rf,std_val_log_loss,0.027104621989866157,fraction or loss
+after,A/rf,mean_val_roc_auc,0.4960002987536198,fraction or loss
+after,A/rf,std_val_roc_auc,0.06112762254393867,fraction or loss
+after,A/rf,mean_test_balanced_accuracy,0.5077214188548703,fraction or loss
+after,A/rf,std_test_balanced_accuracy,0.08455342154393027,fraction or loss
+after,A/rf,mean_test_log_loss,0.7058665775692701,fraction or loss
+after,A/rf,std_test_log_loss,0.039395668828511865,fraction or loss
+after,A/rf,val_balanced_accuracy_delta_vs_part1_shipped,-0.034688581689689135,fraction
+after,A/rf,val_balanced_accuracy_delta_vs_part1_temporal,3.1080693574381257e-13,fraction
+after,A/xgb,mean_train_accuracy,0.9699519869778928,fraction or loss
+after,A/xgb,std_train_accuracy,0.00947303718520351,fraction or loss
+after,A/xgb,mean_val_accuracy,0.5028571428571428,fraction or loss
+after,A/xgb,std_val_accuracy,0.06047431568147637,fraction or loss
+after,A/xgb,mean_val_balanced_accuracy,0.51200823907774,fraction or loss
+after,A/xgb,std_val_balanced_accuracy,0.04912511414826649,fraction or loss
+after,A/xgb,mean_val_log_loss,0.7753381927808126,fraction or loss
+after,A/xgb,std_val_log_loss,0.10534250916256344,fraction or loss
+after,A/xgb,mean_val_roc_auc,0.5268224839467809,fraction or loss
+after,A/xgb,std_val_roc_auc,0.0657467142233914,fraction or loss
+after,A/xgb,mean_test_balanced_accuracy,0.5008053741221102,fraction or loss
+after,A/xgb,std_test_balanced_accuracy,0.059038646485873834,fraction or loss
+after,A/xgb,mean_test_log_loss,0.7604337731997172,fraction or loss
+after,A/xgb,std_test_log_loss,0.09125947623458346,fraction or loss
+after,A/xgb,val_balanced_accuracy_delta_vs_part1_shipped,-2.6001423236721166e-13,fraction
+after,A/xgb,val_balanced_accuracy_delta_vs_part1_temporal,-2.6001423236721166e-13,fraction
+after,B/logreg,mean_train_accuracy,0.5738384428857013,fraction or loss
+after,B/logreg,std_train_accuracy,0.02345024565567793,fraction or loss
+after,B/logreg,mean_val_accuracy,0.4876190476190476,fraction or loss
+after,B/logreg,std_val_accuracy,0.08858678822273129,fraction or loss
+after,B/logreg,mean_val_balanced_accuracy,0.48384630146158414,fraction or loss
+after,B/logreg,std_val_balanced_accuracy,0.04597454004551928,fraction or loss
+after,B/logreg,mean_val_log_loss,0.7208413971549433,fraction or loss
+after,B/logreg,std_val_log_loss,0.024026306125122115,fraction or loss
+after,B/logreg,mean_val_roc_auc,0.43746745773497614,fraction or loss
+after,B/logreg,std_val_roc_auc,0.049952443125459836,fraction or loss
+after,B/logreg,mean_test_balanced_accuracy,0.4798050518644996,fraction or loss
+after,B/logreg,std_test_balanced_accuracy,0.06188598409972919,fraction or loss
+after,B/logreg,mean_test_log_loss,0.6979813163907407,fraction or loss
+after,B/logreg,std_test_log_loss,0.021722358222121724,fraction or loss
+after,B/logreg,val_balanced_accuracy_delta_vs_part1_shipped,0.02171709241158415,fraction
+after,B/logreg,val_balanced_accuracy_delta_vs_part1_temporal,0.008985724944584161,fraction
+after,B/rf,mean_train_accuracy,0.6786484502445895,fraction or loss
+after,B/rf,std_train_accuracy,0.053038975264260955,fraction or loss
+after,B/rf,mean_val_accuracy,0.47238095238095235,fraction or loss
+after,B/rf,std_val_accuracy,0.040540565054843394,fraction or loss
+after,B/rf,mean_val_balanced_accuracy,0.4932149303231956,fraction or loss
+after,B/rf,std_val_balanced_accuracy,0.030861322092066837,fraction or loss
+after,B/rf,mean_val_log_loss,0.7213166819871257,fraction or loss
+after,B/rf,std_val_log_loss,0.03239355760215595,fraction or loss
+after,B/rf,mean_val_roc_auc,0.4912690265612693,fraction or loss
+after,B/rf,std_val_roc_auc,0.06656096685912426,fraction or loss
+after,B/rf,mean_test_balanced_accuracy,0.5017637294392597,fraction or loss
+after,B/rf,std_test_balanced_accuracy,0.066913713231563,fraction or loss
+after,B/rf,mean_test_log_loss,0.7027220208850417,fraction or loss
+after,B/rf,std_test_log_loss,0.035425240380944224,fraction or loss
+after,B/rf,val_balanced_accuracy_delta_vs_part1_shipped,-0.006785069676804423,fraction
+after,B/rf,val_balanced_accuracy_delta_vs_part1_temporal,-0.008042803095804463,fraction
+after,B/xgb,mean_train_accuracy,0.9883135046726839,fraction or loss
+after,B/xgb,std_train_accuracy,0.0027374856717543284,fraction or loss
+after,B/xgb,mean_val_accuracy,0.4876190476190476,fraction or loss
+after,B/xgb,std_val_accuracy,0.02163393655542965,fraction or loss
+after,B/xgb,mean_val_balanced_accuracy,0.506730238849607,fraction or loss
+after,B/xgb,std_val_balanced_accuracy,0.00924635267461209,fraction or loss
+after,B/xgb,mean_val_log_loss,0.8008121252059937,fraction or loss
+after,B/xgb,std_val_log_loss,0.055791582141322876,fraction or loss
+after,B/xgb,mean_val_roc_auc,0.5209067205725066,fraction or loss
+after,B/xgb,std_val_roc_auc,0.028397347410656068,fraction or loss
+after,B/xgb,mean_test_balanced_accuracy,0.49194504472418904,fraction or loss
+after,B/xgb,std_test_balanced_accuracy,0.030200346316190358,fraction or loss
+after,B/xgb,mean_test_log_loss,0.7698708573977152,fraction or loss
+after,B/xgb,std_test_log_loss,0.06972906056803184,fraction or loss
+after,B/xgb,val_balanced_accuracy_delta_vs_part1_shipped,-0.013166351650393038,fraction
+after,B/xgb,val_balanced_accuracy_delta_vs_part1_temporal,-0.013166351650393038,fraction

@@ -23,13 +23,14 @@ from preprocess import (
     model_ready, leakage_checks, walk_forward_splits,
     TECH_FEATURES, BACKTEST_COLS, HORIZON
 )
+from preprocess.point_in_time import DEVELOPMENT_CUTOFF, csv_prefix
 
 
 # ===================================================================== Fixtures
 @pytest.fixture(scope="module")
 def h1_data() -> pd.DataFrame:
     """Load raw H1 data."""
-    return load_h1("data/XAUUSD_H1.csv")
+    return load_h1("data/XAUUSD_H1.csv", before=DEVELOPMENT_CUTOFF)
 
 
 @pytest.fixture(scope="module")
@@ -61,8 +62,8 @@ class TestOHLCAggregation:
     """Verify H1→D1 candle construction matches MT5 NY-close convention."""
 
     def test_d1_row_count(self, d1_data):
-        """D1 should have ~1998 bars (2019-01-02 to 2026-09-28)."""
-        assert len(d1_data) == 1998, f"Expected 1998 D1 bars, got {len(d1_data)}"
+        """D1 development snapshot contains 1,807 sessions."""
+        assert len(d1_data) == 1807
 
     def test_ohlc_integrity(self, d1_data, h1_data):
         """Each D1 bar's OHLC must match aggregation of its H1 constituents."""
@@ -103,16 +104,17 @@ class TestOHLCAggregation:
             assert np.isclose(d1_row["spread"], expected_spread, rtol=1e-10), \
                 f"Spread mismatch on {date}"
 
-    def test_partial_last_day_dropped(self, d1_data, h1_data):
-        """The final partial day (2026-09-29 with 12 bars) must be dropped."""
+    def test_partial_last_day_dropped(self, h1_data):
+        """A truncated export of the last development day must omit that partial session."""
         last_h1_date = h1_data["server_time"].dt.normalize().max()
-        assert last_h1_date not in d1_data.index, \
+        partial = h1_data.loc[h1_data.server_time.lt(last_h1_date + pd.Timedelta(hours=13))]
+        assert last_h1_date not in h1_to_d1(partial).index, \
             f"Partial last day {last_h1_date} should be dropped"
 
     def test_date_range(self, d1_data):
-        """D1 range should be 2019-01-02 to 2026-09-28."""
+        """D1 development range should be 2019-01-02 to 2025-12-31."""
         assert d1_data.index.min() == pd.Timestamp("2019-01-02")
-        assert d1_data.index.max() == pd.Timestamp("2026-09-28")
+        assert d1_data.index.max() == pd.Timestamp("2025-12-31")
 
 
 # ===================================================================== 2. Target Generation Tests
@@ -159,7 +161,7 @@ class TestMissingWeekdays:
 
     def test_missing_weekdays_not_filled(self, d1_data, missing_weekdays):
         """Missing weekdays should be documented but NOT filled with synthetic bars."""
-        assert len(missing_weekdays) == 21, f"Expected 21 missing weekdays, got {len(missing_weekdays)}"
+        assert len(missing_weekdays) == 19
         # Verify they are truly missing from D1
         for _, row in missing_weekdays.iterrows():
             assert row["missing_weekday"] not in d1_data.index, \
@@ -171,8 +173,7 @@ class TestMissingWeekdays:
             "2019-04-19", "2019-12-25", "2020-01-01", "2020-04-10", "2020-12-25",
             "2021-01-01", "2021-04-02", "2021-12-24", "2022-04-15", "2022-12-26",
             "2023-01-02", "2023-04-07", "2023-12-25", "2024-01-01", "2024-03-29",
-            "2024-12-25", "2025-01-01", "2025-04-18", "2025-12-25", "2026-01-01",
-            "2026-04-03"
+            "2024-12-25", "2025-01-01", "2025-04-18", "2025-12-25",
         }
         actual = set(missing_weekdays["missing_weekday"].astype(str))
         assert actual == expected_holidays, f"Mismatch: {actual ^ expected_holidays}"
@@ -195,11 +196,9 @@ class TestTimestampHandling:
         assert str(d1_data["close_utc"].dt.tz) == "UTC"
 
     def test_close_utc_after_bar_close(self, d1_data):
-        """close_utc should be 1 hour after last H1 bar (candle complete)."""
-        for date, row in d1_data.head(10).iterrows():
-            # D1 close_utc should be around 21:00-22:00 UTC (NY 17:00 + 1h)
-            assert 20 <= row["close_utc"].hour <= 22, \
-                f"Unexpected close_utc hour on {date}: {row['close_utc'].hour}"
+        close_ny = d1_data.close_utc.dt.tz_convert('America/New_York')
+        assert close_ny.dt.hour.eq(17).all()
+        assert d1_data.last_h1_close_utc.le(d1_data.close_utc).all()
 
     def test_no_tz_naive_timestamps(self, d1_data):
         """No timezone-naive timestamps in output."""
@@ -234,7 +233,7 @@ class TestLeakagePrevention:
 
     def test_no_future_columns_in_features(self, features):
         """Feature columns must not include target or backtest columns."""
-        feature_cols = [c for c in features.columns if c not in ["y"] + BACKTEST_COLS + ["close", "close_utc"]]
+        feature_cols = [c for c in features.columns if c not in ["y", "label_end_utc"] + BACKTEST_COLS + ["close", "close_utc"]]
         assert "y" not in feature_cols
         assert not any(c.startswith("bt_") for c in feature_cols)
         assert "close" not in feature_cols  # raw close is not a feature
@@ -261,7 +260,7 @@ class TestFeatureEngineering:
 
     def test_feature_columns_match_spec(self, features):
         """All 31 technical features must be present."""
-        feature_cols = [c for c in features.columns if c not in ["y"] + BACKTEST_COLS + ["close", "close_utc"]]
+        feature_cols = [c for c in features.columns if c not in ["y", "label_end_utc"] + BACKTEST_COLS + ["close", "close_utc"]]
         assert set(feature_cols) == set(TECH_FEATURES), \
             f"Feature mismatch: {set(feature_cols) ^ set(TECH_FEATURES)}"
 
@@ -324,22 +323,17 @@ class TestDataDimensions:
     """Verify dataset dimensions and date ranges."""
 
     def test_d1_dimensions(self, d1_data):
-        """D1: 1998 bars, 10 columns (including date index)."""
-        # When date is index, we have 9 data columns + 1 index = 10 total in CSV
-        assert d1_data.shape == (1998, 9), f"D1 shape: {d1_data.shape}"
+        assert d1_data.shape == (1807, 10)
 
     def test_features_dimensions(self, features):
-        """Features: 1949 rows, 37 data columns (date is index)."""
-        # 31 technical + y + 3 backtest + close + close_utc = 37 data columns
-        assert len(features) >= 1940, f"Too few feature rows: {len(features)}"
-        assert len(features.columns) == 37, f"Feature columns: {len(features.columns)}"
+        assert features.shape == (1758, 38)
 
     def test_model_ready_dimensions(self, X_y):
         """Model-ready X, y dimensions."""
         X, y = X_y
-        assert X.shape[0] == 1946, f"X rows: {X.shape[0]}"
+        assert X.shape[0] == 1755, f"X rows: {X.shape[0]}"
         assert X.shape[1] == 31, f"X cols: {X.shape[1]}"
-        assert len(y) == 1946, f"y len: {len(y)}"
+        assert len(y) == 1755, f"y len: {len(y)}"
 
     def test_date_continuity(self, d1_data):
         """D1 index should have no duplicate dates."""
@@ -380,31 +374,30 @@ class TestPipelineIntegration:
             assert os.path.exists(path), f"Missing: {path}"
             assert os.path.getsize(path) > 0, f"Empty: {path}"
 
-    def test_features_match_expected_schema(self):
+    def test_features_match_expected_schema(self, features):
         """features_experiment_A.csv must have expected columns."""
-        df = pd.read_csv("out/gate1_verify/features_experiment_A.csv", index_col="date", parse_dates=True)
-        expected_cols = set(TECH_FEATURES) | {"y"} | set(BACKTEST_COLS) | {"close", "close_utc"}
-        assert set(df.columns) == expected_cols, f"Schema mismatch: {set(df.columns) ^ expected_cols}"
+        expected_cols = set(TECH_FEATURES) | {"y", "label_end_utc"} | set(BACKTEST_COLS) | {"close", "close_utc"}
+        assert set(features.columns) == expected_cols
 
-    def test_d1_clean_matches_existing(self):
+    def test_d1_clean_matches_existing(self, d1_data):
         """Regenerated xauusd_d1_clean.csv must match existing (within float precision)."""
-        old = pd.read_csv("out/xauusd_d1_clean.csv", index_col="date", parse_dates=True)
-        new = pd.read_csv("out/gate1_verify/xauusd_d1_clean.csv", index_col="date", parse_dates=True)
-        pd.testing.assert_frame_equal(old, new, check_exact=False, rtol=1e-10, atol=1e-12)
+        old = pd.read_csv(csv_prefix("out/xauusd_d1_clean.csv", DEVELOPMENT_CUTOFF), index_col="date", parse_dates=True)
+        pd.testing.assert_frame_equal(old.drop(columns="close_utc"), d1_data.drop(columns=["close_utc", "last_h1_close_utc"]),
+                                      check_exact=False, rtol=1e-10, atol=1e-12)
+        assert np.array_equal(pd.to_datetime(old.close_utc, utc=True), d1_data.last_h1_close_utc)
 
-    def test_features_match_existing(self):
+    def test_features_match_existing(self, features):
         """Regenerated features_experiment_A.csv must match existing (within float tolerance)."""
-        old = pd.read_csv("out/features_experiment_A.csv", index_col="date", parse_dates=True)
-        new = pd.read_csv("out/gate1_verify/features_experiment_A.csv", index_col="date", parse_dates=True)
+        old = pd.read_csv(csv_prefix("out/features_experiment_A.csv", "2025-12-27"), index_col="date", parse_dates=True)
+        new = features.loc[old.index, old.columns].drop(columns="close_utc")
         # Original CSV written with default precision; regenerated has more digits.
         # Values are numerically equivalent - use generous tolerance.
-        pd.testing.assert_frame_equal(old, new, check_exact=False, rtol=1e-4, atol=1e-6)
+        pd.testing.assert_frame_equal(old.drop(columns="close_utc"), new, check_exact=False, rtol=1e-4, atol=1e-6)
 
-    def test_missing_weekdays_match_existing(self):
+    def test_missing_weekdays_match_existing(self, missing_weekdays):
         """Regenerated gate1_missing_weekdays.csv must match existing."""
-        old = pd.read_csv("out/gate1_missing_weekdays.csv")
-        new = pd.read_csv("out/gate1_verify/gate1_missing_weekdays.csv")
-        pd.testing.assert_frame_equal(old, new)
+        old = pd.read_csv(csv_prefix("out/gate1_missing_weekdays.csv", DEVELOPMENT_CUTOFF), parse_dates=["missing_weekday"])
+        pd.testing.assert_frame_equal(old, missing_weekdays, check_dtype=False)
 
 
 # ===================================================================== Run

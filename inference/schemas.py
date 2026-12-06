@@ -53,6 +53,7 @@ class InferenceResponse:
     feature_schema_hash: Optional[str] = None
     artifact_version: Optional[str] = None
     data_as_of: Optional[str] = None
+    data_close_utc: Optional[str] = None
     logs: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict:

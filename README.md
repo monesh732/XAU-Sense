@@ -48,10 +48,10 @@ DEXTER evaluates whether machine learning models (Logistic Regression, Random Fo
 ### Honest Research Findings
 | Research Question | Verified Empirical Finding |
 |---|---|
-| **RQ1: Can ML predict 3-day XAUUSD direction?** | **No reliable edge.** Best model (Random Forest, Exp A) achieved out-of-sample accuracy of ~60.5%, balanced accuracy of 50.6%, and ROC-AUC of 0.515. Fresh holdout validation on untouched 2026 data confirms accuracy near majority baseline (~45–50%) and ROC-AUC of 0.39–0.46. |
+| **RQ1: Can ML predict 3-day XAUUSD direction?** | The archived walk-forward runs showed weak discrimination. The corrected pre-2026 development rerun and the historical evaluation boundary issue are documented in [DATA_QUALITY_REPORT.md](DATA_QUALITY_REPORT.md). |
 | **RQ2: Do external indicators improve predictive power?** | **No.** Experiment B (technical + macroeconomic features) showed no statistically significant improvement over Experiment A across any evaluation fold. |
 | **RQ3: Does the volatility risk layer improve risk-adjusted performance?** | **Partially.** Volatility gating successfully curtailed maximum drawdown from 87.0% down to 77.2% and lowered trade frequency (249 to 161 trades), although Sharpe ratio moderated (1.18 to 0.68). The risk layer manages drawdown but cannot manufacture alpha from a null edge. |
-| **RQ4: Which model family performs best?** | **Random Forest** was selected by cross-validation ROC-AUC in both experiments, though all architectures gravitate toward majority class prevalence (~60% UP baseline). |
+| **RQ4: Which model family performs best?** | The archived ROC-AUC protocol selected Random Forest in both experiments. The corrected trainer ranks by mean validation balanced accuracy, then validation log loss and model simplicity. |
 
 ---
 
@@ -65,7 +65,7 @@ DEXTER evaluates whether machine learning models (Logistic Regression, Random Fo
   - Enforces mandatory availability lag buffers (24h for DXY/VIX/SPX/Silver; 48h for FRED US 10-Year yield).
 - **Purged Expanding-Window Walk-Forward CV:**
   - 3 expanding folds with an enforced 3-day purged gap preventing label contamination between train, validation, and test partitions.
-  - Model selection strictly driven by validation ROC-AUC, never test sets.
+  - Model selection uses mean validation balanced accuracy, then validation log loss and model simplicity.
 - **Statistical Significance Testing:**
   - Moving-block bootstrap confidence intervals ($N=1000$ iterations) respecting financial autocorrelation.
   - Pesaran-Timmermann directional predictability test and Diebold-Mariano test with Harvey-Leybourne-Newbold small-sample correction.
@@ -131,7 +131,7 @@ flowchart TD
     subgraph MLPipeline["3. Machine Learning & Walk-Forward Validation"]
         WFCV["Purged Walk-Forward CV (3 Folds, Gap=3)"]
         MODELS["Logistic Regression | Random Forest | XGBoost"]
-        SELECT["Validation ROC-AUC Selection"]
+        SELECT["Validation Balanced Accuracy Selection"]
         FREEZE["Freeze Artifact (model.joblib + manifest.json)"]
     end
 
@@ -455,7 +455,7 @@ $$y_t = \begin{cases} 1 & \text{if } \text{Close}_{t+3} > \text{Close}_t \\ 0 & 
 ### 3. Leakage Prevention & Validation Mechanics
 - **Expanding Walk-Forward Validation:** 3 expanding temporal folds where training data expands chronologically.
 - **Purged Horizon Gap:** An enforced 3-day purged gap separates the training, validation, and test sets to eliminate label overlap.
-- **Validation-Based Selection:** Best hyperparameter configurations and model selection were strictly chosen on the validation fold (using validation ROC-AUC), preserving test folds as strictly unpolluted out-of-sample data.
+- **Validation-Based Selection:** The development trainer ranks fixed models by mean validation balanced accuracy, then log loss and model simplicity. Fold boundaries and chronological calibration are checked against UTC label maturity.
 
 ---
 
@@ -489,15 +489,17 @@ The project provides a unified CLI orchestrator via `run_project.py`:
 
 ```powershell
 # Run the complete controlled research pipeline step-by-step
-python run_project.py verify      # 1. Execute Gate 1 data pipeline tests (40 tests)
-python run_project.py collect     # 2. Download FRED US10Y Treasury yield
-python run_project.py preprocess  # 3. Clean H1, build D1 bars, construct Exp A & B features
-python run_project.py train       # 4. Execute walk-forward cross-validation
-python run_project.py backtest    # 5. Run prediction-only vs risk-aware backtests
-python run_project.py evaluate    # 6. Benchmark models on untouched 2026 holdout data
-python run_project.py predict     # 7. Generate live frozen prediction for latest D1 candle
-python run_project.py web         # 8. Launch full-stack React frontend + FastAPI backend
+python run_project.py verify      # Run Gate 1 on the development prefix
+python run_project.py collect     # Locate or collect development-only ALFRED DGS10 vintages
+python run_project.py preprocess  # Build matched A/B data under outputs/development
+python run_project.py train       # Execute purged development walk-forward validation
+python run_project.py features    # Generate candidate features and run matched development ablations
+python run_project.py select-features  # Compare subsets with nested development validation
+python run_project.py predict     # Generate a frozen prediction for the latest completed D1 candle
+python run_project.py web         # Launch React and FastAPI
 ```
+
+`python run_project.py evaluate --help` describes the separately supplied evaluation snapshots and preselected model artifacts required by the evaluation command. The archived dashboards and backtest files are retained for research provenance. See [DATA_QUALITY_REPORT.md](DATA_QUALITY_REPORT.md) for development coverage and reproducibility.
 
 ---
 

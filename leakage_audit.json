@@ -1,0 +1,240 @@
+{
+  "development_cutoff_utc": "2026-01-01T00:00:00Z",
+  "final_holdout_rows_read": 0,
+  "original_development_prefix_sha256": {
+    "data/XAUUSD_H1.csv": "b7ee439a198c15292c1e53f2493879fd9309ecdf2d3d3fbcff2ba78109d8cfdb",
+    "ext/dxy.csv": "f8a00cd3ec89ac357f8305472d8ed7bb416aa83cdce33f3946d0ee9ac573d388",
+    "ext/vix.csv": "101f955633c40a40523c7444c823ee3fb77c49b40ac5f599efb69b4a2648e347",
+    "ext/us10y.csv": "f13e9e377327c8846dd5fb631e4e1f93b000a77ccf3a24e462050e446aad94c3",
+    "ext/spx.csv": "32bc3e16416cb74a191cd2b3527b392378d361ca6ca7243973a5add0a8f01373",
+    "ext/silver.csv": "2f51b3983372d4052de94e352a1b7e8a6127a1bc850c81f6cd71a4b0cf1331c2"
+  },
+  "us10y_archive_sha256": "92bd5b04856a8179dbe8aa7fe8f6795b766c089553e598b0d2a3adf82ff31a8a",
+  "us10y_revision_events": [
+    {
+      "obs_date": "2022-04-01",
+      "us10y": 2.38,
+      "realtime_start": "2022-04-04"
+    },
+    {
+      "obs_date": "2022-04-01",
+      "us10y": 2.39,
+      "realtime_start": "2022-04-06"
+    },
+    {
+      "obs_date": "2022-05-18",
+      "us10y": 2.88,
+      "realtime_start": "2022-05-19"
+    },
+    {
+      "obs_date": "2022-05-18",
+      "us10y": 2.89,
+      "realtime_start": "2022-05-20"
+    }
+  ],
+  "legacy_us10y_before_alfred_vintage_day": 45,
+  "legacy_us10y_before_conservative_vintage_cutoff": 430,
+  "legacy_us10y_value_mismatches_when_vintage_available": 2,
+  "original_sequence_target_verified": true,
+  "terminal_unknown_labels": 3,
+  "matched_experiment_dates": true,
+  "matching_part1_fold_dates": true,
+  "future_mutation_prefix_dates": [
+    "2020-03-02",
+    "2022-02-07",
+    "2024-01-16"
+  ],
+  "finite_feature_inputs": true,
+  "label_maturity": [
+    {
+      "experiment": "A",
+      "fold": 1,
+      "partition": "train",
+      "rows": 877,
+      "up": 490,
+      "last_label_end_utc": "2022-08-05T21:00:00+00:00",
+      "cutoff_utc": "2022-08-08T21:00:00+00:00"
+    },
+    {
+      "experiment": "A",
+      "fold": 1,
+      "partition": "val",
+      "rows": 175,
+      "up": 88,
+      "last_label_end_utc": "2023-04-17T21:00:00+00:00",
+      "cutoff_utc": "2023-04-18T21:00:00+00:00"
+    },
+    {
+      "experiment": "A",
+      "fold": 1,
+      "partition": "test",
+      "rows": 175,
+      "up": 79,
+      "last_label_end_utc": "2023-12-21T22:00:00+00:00",
+      "cutoff_utc": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "experiment": "A",
+      "fold": 2,
+      "partition": "train",
+      "rows": 1052,
+      "up": 579,
+      "last_label_end_utc": "2023-04-12T21:00:00+00:00",
+      "cutoff_utc": "2023-04-13T21:00:00+00:00"
+    },
+    {
+      "experiment": "A",
+      "fold": 2,
+      "partition": "val",
+      "rows": 175,
+      "up": 77,
+      "last_label_end_utc": "2023-12-18T22:00:00+00:00",
+      "cutoff_utc": "2023-12-19T22:00:00+00:00"
+    },
+    {
+      "experiment": "A",
+      "fold": 2,
+      "partition": "test",
+      "rows": 175,
+      "up": 105,
+      "last_label_end_utc": "2024-08-27T21:00:00+00:00",
+      "cutoff_utc": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "experiment": "A",
+      "fold": 3,
+      "partition": "train",
+      "rows": 1227,
+      "up": 656,
+      "last_label_end_utc": "2023-12-13T22:00:00+00:00",
+      "cutoff_utc": "2023-12-14T22:00:00+00:00"
+    },
+    {
+      "experiment": "A",
+      "fold": 3,
+      "partition": "val",
+      "rows": 175,
+      "up": 106,
+      "last_label_end_utc": "2024-08-22T21:00:00+00:00",
+      "cutoff_utc": "2024-08-23T21:00:00+00:00"
+    },
+    {
+      "experiment": "A",
+      "fold": 3,
+      "partition": "test",
+      "rows": 175,
+      "up": 106,
+      "last_label_end_utc": "2025-05-02T21:00:00+00:00",
+      "cutoff_utc": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 1,
+      "partition": "train",
+      "rows": 877,
+      "up": 490,
+      "last_label_end_utc": "2022-08-05T21:00:00+00:00",
+      "cutoff_utc": "2022-08-08T21:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 1,
+      "partition": "val",
+      "rows": 175,
+      "up": 88,
+      "last_label_end_utc": "2023-04-17T21:00:00+00:00",
+      "cutoff_utc": "2023-04-18T21:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 1,
+      "partition": "test",
+      "rows": 175,
+      "up": 79,
+      "last_label_end_utc": "2023-12-21T22:00:00+00:00",
+      "cutoff_utc": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 2,
+      "partition": "train",
+      "rows": 1052,
+      "up": 579,
+      "last_label_end_utc": "2023-04-12T21:00:00+00:00",
+      "cutoff_utc": "2023-04-13T21:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 2,
+      "partition": "val",
+      "rows": 175,
+      "up": 77,
+      "last_label_end_utc": "2023-12-18T22:00:00+00:00",
+      "cutoff_utc": "2023-12-19T22:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 2,
+      "partition": "test",
+      "rows": 175,
+      "up": 105,
+      "last_label_end_utc": "2024-08-27T21:00:00+00:00",
+      "cutoff_utc": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 3,
+      "partition": "train",
+      "rows": 1227,
+      "up": 656,
+      "last_label_end_utc": "2023-12-13T22:00:00+00:00",
+      "cutoff_utc": "2023-12-14T22:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 3,
+      "partition": "val",
+      "rows": 175,
+      "up": 106,
+      "last_label_end_utc": "2024-08-22T21:00:00+00:00",
+      "cutoff_utc": "2024-08-23T21:00:00+00:00"
+    },
+    {
+      "experiment": "B",
+      "fold": 3,
+      "partition": "test",
+      "rows": 175,
+      "up": 106,
+      "last_label_end_utc": "2025-05-02T21:00:00+00:00",
+      "cutoff_utc": "2026-01-01T00:00:00+00:00"
+    }
+  ],
+  "extreme_daily_returns_retained": {
+    "2020-03-24": 0.046985615728006414,
+    "2020-08-11": -0.056736749177603185,
+    "2020-11-09": -0.04543475030868771,
+    "2025-10-21": -0.053119081779053,
+    "2025-12-29": -0.04438248347789253
+  },
+  "missing_weekday_dates": [
+    "2019-04-19",
+    "2019-12-25",
+    "2020-01-01",
+    "2020-04-10",
+    "2020-12-25",
+    "2021-01-01",
+    "2021-04-02",
+    "2021-12-24",
+    "2022-04-15",
+    "2022-12-26",
+    "2023-01-02",
+    "2023-04-07",
+    "2023-12-25",
+    "2024-01-01",
+    "2024-03-29",
+    "2024-12-25",
+    "2025-01-01",
+    "2025-04-18",
+    "2025-12-25"
+  ]
+}

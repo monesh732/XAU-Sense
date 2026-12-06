@@ -10,19 +10,15 @@ data:
 features:
   experiment_a: true
   experiment_b: true
-  external_availability_hours:
-    dxy: 24
-    vix: 24
-    us10y: 48
-    spx: 24
-    silver: 24
+  market_date_fallback: next_new_york_midnight
+  us10y_vintages: ext/us10y_vintages.csv
 
 evaluation:
   init_train_frac: 0.5
   val_frac: 0.1
   test_frac: 0.1
   gap: 3
-  selection_metric: val_roc_auc
+  selection_metric: val_balanced_accuracy
   random_seed: 42
   confidence_candidates: [0.52, 0.55, 0.60, 0.65]
   min_val_trades: 10
