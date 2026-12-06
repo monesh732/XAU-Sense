@@ -4,11 +4,13 @@ AI Gold Trading FYP — project CLI (proposal Section 12).
 
 Commands:
   verify      Run data pipeline tests (Gate 1)
-  collect     Download US10Y (FRED DGS10) into ext/us10y.csv
+  collect     Archive development-only US10Y release and revision events
   preprocess  Build H1->D1 + Experiment A/B features
   train       Walk-forward training for Experiments A & B
+  features    Generate research features and run matched development ablations
+  select-features  Run nested chronological feature selection and interpretation
   backtest    Run prediction-only vs risk-aware backtest
-  evaluate    Fresh holdout evaluation on untouched 2026 data
+  evaluate    Score separately supplied evaluation snapshots using development models
   predict     Frozen inference (CLI decision for latest data)
   dashboard   Launch Streamlit dashboard
   api         Launch FastAPI inference service (localhost:8000)
@@ -54,30 +56,28 @@ def cmd_verify() -> int:
 
 
 def cmd_collect() -> int:
-    code = (
-        "import urllib.request; "
-        "url='https://fred.stlouisfed.org/graph/fredgraph.csv?id=DGS10&cosd=2019-01-01&coed=2026-09-30'; "
-        "data=urllib.request.urlopen(url,timeout=30).read().decode(); "
-        "open('ext/us10y_raw_download.csv','w').write(data); "
-        "import pandas as pd; "
-        "r=pd.read_csv('ext/us10y_raw_download.csv'); r['DGS10']=pd.to_numeric(r['DGS10'],errors='coerce'); "
-        "o=pd.DataFrame({'obs_date':pd.to_datetime(r['observation_date']).dt.normalize(),'value':r['DGS10']}); "
-        "o=o.dropna().drop_duplicates('obs_date').sort_values('obs_date'); o.to_csv('ext/us10y.csv',index=False); "
-        "print('us10y.csv rows',len(o),'range',o['obs_date'].min(),'->',o['obs_date'].max())"
-    )
-    return run([PY, "-c", code])
+    archive = ROOT / "ext" / "us10y_vintages.csv"
+    if archive.exists():
+        print(f"Using the existing archived releases at {archive}")
+        return 0
+    return run([PY, "-m", "scripts.collect_us10y_vintages", "--out", str(archive)])
 
 
 def cmd_preprocess() -> int:
-    return run([PY, "-m", "preprocess.preprocess", "--xau", "data/XAUUSD_H1.csv",
-                "--ext-dir", "ext/", "--out", "out/"])
+    return run([PY, "preprocess/preprocess.py", "--xau", "data/XAUUSD_H1.csv",
+                "--ext-dir", "ext/", "--out", "outputs/development"])
 
 
 def cmd_train() -> int:
-    return run([PY, "models/train_experiments.py",
-                "--features-a", "out/features_experiment_A.csv",
-                "--features-b", "out/features_experiment_B.csv",
-                "--out-a", "out/d1_train_A", "--out-b", "out/d1_train_B"])
+    return run([PY, "-m", "models.train_experiments"])
+
+
+def cmd_features() -> int:
+    return run([PY, "-m", "scripts.feature_ablation", *sys.argv[2:]])
+
+
+def cmd_select_features() -> int:
+    return run([PY, "-m", "scripts.feature_selection", *sys.argv[2:]])
 
 
 def cmd_backtest() -> int:
@@ -88,10 +88,7 @@ def cmd_backtest() -> int:
 
 
 def cmd_evaluate() -> int:
-    return run([PY, "scripts/fresh_holdout.py",
-                "--features-a", "out/features_experiment_A.csv",
-                "--features-b", "out/features_experiment_B.csv",
-                "--out", "out/fresh_holdout"])
+    return run([PY, "scripts/fresh_holdout.py", *sys.argv[2:]])
 
 
 def cmd_predict() -> int:
@@ -248,7 +245,8 @@ def cmd_test() -> int:
 
 COMMANDS = {
     "verify": cmd_verify, "collect": cmd_collect, "preprocess": cmd_preprocess,
-    "train": cmd_train, "backtest": cmd_backtest, "evaluate": cmd_evaluate,
+    "train": cmd_train, "features": cmd_features, "select-features": cmd_select_features,
+    "backtest": cmd_backtest, "evaluate": cmd_evaluate,
     "predict": cmd_predict, "dashboard": cmd_dashboard, "api": cmd_api,
     "web": cmd_web, "mt5-check": cmd_mt5_check, "test": cmd_test,
 }
@@ -258,7 +256,10 @@ def main():
     import argparse
     ap = argparse.ArgumentParser(description="AI Gold Trading FYP project CLI")
     ap.add_argument("command", choices=sorted(COMMANDS))
-    args = ap.parse_args()
+    args = ap.parse_args(sys.argv[1:2])
+    extra = sys.argv[2:]
+    if extra and args.command not in {"evaluate", "features", "select-features"}:
+        ap.error(f"unrecognized arguments: {' '.join(extra)}")
     sys.exit(COMMANDS[args.command]())
 
 

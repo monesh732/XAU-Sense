@@ -30,7 +30,7 @@ sys.path.insert(0, str(_ROOT / "preprocess"))
 sys.path.insert(0, str(_ROOT))
 
 from preprocess import (
-    load_h1, h1_to_d1, build_features,
+    load_h1, h1_to_d1, build_features, load_external_directory, add_external,
     TECH_FEATURES, EXT_FEATURES, HORIZON,
 )
 from risk.risk_engine import RiskEngine, RiskConfig, assign_risk_state, annualize_vol
@@ -173,29 +173,25 @@ class FrozenPredictor:
         Returns:
             tuple[pd.DataFrame, str]: Computed features DataFrame and freshness status string.
         """
+        now = datetime.now(timezone.utc)
         h1 = load_h1(h1_csv_path)
-        d1 = h1_to_d1(h1)  # drops incomplete final candle
+        d1 = h1_to_d1(h1, as_of=now)
         self.logs.append(f"[data] D1 bars: {len(d1)}, {d1.index.min().date()} -> {d1.index.max().date()}")
 
         with_external = (self.experiment == "B")
         if with_external:
             if ext_dir is None:
                 raise ValueError("Experiment B requires --ext-dir")
-            from preprocess import load_external_csv, add_external
-            from pathlib import Path as _P
-            ext = {}
-            for k in ("dxy", "vix", "us10y", "spx", "silver"):
-                p = _P(ext_dir) / f"{k}.csv"
-                if p.exists():
-                    ext[k] = load_external_csv(p, k)
+            ext = load_external_directory(ext_dir)
             d1 = add_external(d1, ext)
             self.logs.append(f"[data] external series merged: {sorted(ext.keys())}")
 
         features = build_features(d1, with_external=with_external)
+        if features.empty:
+            raise ValueError("No completed D1 session has enough feature history")
         self.logs.append(f"[data] feature rows: {len(features)}, last bar {features.index[-1].date()}")
 
         # Data freshness: last completed D1 candle vs now
-        now = datetime.now(timezone.utc)
         last_bar = features.index[-1]
         last_utc = features.loc[last_bar, "close_utc"]
         if last_utc.tzinfo is None:
@@ -240,7 +236,7 @@ class FrozenPredictor:
         if missing:
             raise ValueError(f"Missing feature columns: {missing}")
         X = last_row[self.feature_cols].astype(float)
-        if X.isna().any().any():
+        if not np.isfinite(X).all().all():
             # NaN features (e.g. insufficient lookback) -> fail-safe HOLD
             self.logs.append("[warn] NaN features in latest row; fail-safe HOLD")
             return self._hold_response(freshness, pred_date, reason="INSUFFICIENT_HISTORY")
@@ -272,7 +268,7 @@ class FrozenPredictor:
             p_up=prob_up, price=price, vol_20_daily=vol_20, risk_state=state,
             equity=equity, current_aggregate_notional=current_aggregate_notional,
             data_freshness=freshness,
-            prediction_ts=datetime.combine(pred_date, datetime.min.time(), tzinfo=timezone.utc),
+            prediction_ts=last_row["close_utc"].iloc[0].to_pydatetime(),
         )
 
         return InferenceResponse(
@@ -306,6 +302,7 @@ class FrozenPredictor:
             feature_schema_hash=_sha256_file(self.artifact_dir / "feature_schema.json"),
             artifact_version=self.artifact_version,
             data_as_of=str(pred_date.date()),
+            data_close_utc=last_row["close_utc"].iloc[0].isoformat(),
             logs=self.logs,
         )
 

@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "XAU Sense development feature selection",
+  "type": "object",
+  "required": ["schema_version", "instrument", "timeframe", "horizon_sessions", "target", "cutoff_utc", "selection", "experiments", "mandatory_external_columns", "separate_risk_input", "evaluated_technical_pool", "exploratory_contender"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "instrument": {"const": "XAUUSD"},
+    "timeframe": {"const": "D1"},
+    "horizon_sessions": {"const": 3},
+    "target": {"const": "1 if Close(t+3) > Close(t), else 0"},
+    "cutoff_utc": {"type": "string", "format": "date-time"},
+    "selection": {"enum": ["retain_srs", "validated_subset"]},
+    "experiments": {
+      "type": "object",
+      "required": ["A", "B"],
+      "additionalProperties": false,
+      "properties": {"A": {"$ref": "#/$defs/experiment"}, "B": {"$ref": "#/$defs/experiment"}}
+    },
+    "mandatory_external_columns": {
+      "const": ["dxy_ret1", "dxy_ret5", "vix_level", "vix_chg1", "vix_chg5", "us10y_level", "us10y_chg1", "us10y_chg5", "spx_ret1", "spx_ret5", "silver_ret1", "silver_ret5", "gold_silver_ratio", "gold_silver_ratio_chg5"]
+    },
+    "separate_risk_input": {"const": "vol_20"},
+    "evaluated_technical_pool": {"$ref": "#/$defs/featureList", "minItems": 1},
+    "exploratory_contender": {
+      "type": "object",
+      "required": ["policy", "model", "evidence", "outer_technical_features"],
+      "properties": {
+        "policy": {"type": "string"},
+        "model": {"$ref": "#/$defs/model"},
+        "evidence": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "object"}},
+        "outer_technical_features": {"type": "object", "additionalProperties": {"$ref": "#/$defs/featureList"}}
+      }
+    }
+  },
+  "$defs": {
+    "model": {"enum": ["logreg", "rf", "xgb"]},
+    "featureList": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "experiment": {
+      "type": "object",
+      "required": ["model", "feature_count", "original_feature_count", "features", "removed_srs", "added", "sha256"],
+      "properties": {
+        "model": {"$ref": "#/$defs/model"},
+        "feature_count": {"type": "integer", "minimum": 1},
+        "original_feature_count": {"enum": [31, 45]},
+        "features": {"$ref": "#/$defs/featureList", "minItems": 1},
+        "removed_srs": {"$ref": "#/$defs/featureList"},
+        "added": {"$ref": "#/$defs/featureList"},
+        "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+      }
+    }
+  }
+}

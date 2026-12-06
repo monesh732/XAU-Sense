@@ -75,6 +75,8 @@ export interface ModelMetric {
   model: string;
   accuracy: number;
   balanced_accuracy: number;
+  precision: number;
+  recall: number;
   roc_auc: number;
   f1: number;
   n_samples: number;
@@ -176,11 +178,17 @@ export interface FoldDetail {
   val_roc_auc: number;
   val_log_loss: number;
   val_brier: number;
+  val_precision: number;
+  val_recall: number;
+  val_f1: number;
   test_accuracy: number;
   test_balanced_accuracy: number;
   test_roc_auc: number;
   test_log_loss: number;
   test_brier: number;
+  test_precision: number;
+  test_recall: number;
+  test_f1: number;
 }
 
 /** Global feature importance entry */

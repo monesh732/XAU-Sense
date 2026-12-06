@@ -1,0 +1,103 @@
+{
+  "cutoff": "2026-01-01",
+  "seed": 42,
+  "input_sha256": {
+    "outputs\\feature_selection\\candidate_features_A.csv": "d9fb9ed7fc4edcc5dd55bee8d803443e9e45dd7c42643c5c4b81a250725094ca",
+    "outputs\\feature_selection\\candidate_features_B.csv": "82addf50910b84f6a4d4f4ff19591205bcd899ead088cb533f5f7cc250652925"
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_train": 1402,
+      "n_history": 172,
+      "n_test": 117,
+      "start": "2024-08-20",
+      "end": "2025-01-31",
+      "train_up": 0.543509272467903,
+      "history_up": 0.6046511627906976,
+      "test_up": 0.6068376068376068,
+      "first_score_utc": "2024-08-20T21:00:00+00:00",
+      "last_train_label_utc": "2024-08-19T21:00:00+00:00"
+    },
+    {
+      "fold": 2,
+      "n_train": 1519,
+      "n_history": 289,
+      "n_test": 117,
+      "start": "2025-02-03",
+      "end": "2025-07-16",
+      "train_up": 0.5477287689269256,
+      "history_up": 0.6020761245674741,
+      "test_up": 0.5470085470085471,
+      "first_score_utc": "2025-02-03T22:00:00+00:00",
+      "last_train_label_utc": "2025-01-31T22:00:00+00:00"
+    },
+    {
+      "fold": 3,
+      "n_train": 1636,
+      "n_history": 406,
+      "n_test": 116,
+      "start": "2025-07-17",
+      "end": "2025-12-26",
+      "train_up": 0.5482885085574573,
+      "history_up": 0.5886699507389163,
+      "test_up": 0.6551724137931034,
+      "first_score_utc": "2025-07-17T21:00:00+00:00",
+      "last_train_label_utc": "2025-07-16T21:00:00+00:00"
+    }
+  ],
+  "oof_start": "2023-12-14",
+  "yearly": [
+    {
+      "year": 2019,
+      "size": 209,
+      "sum": 131,
+      "mean": 0.6267942583732058
+    },
+    {
+      "year": 2020,
+      "size": 259,
+      "sum": 154,
+      "mean": 0.5945945945945946
+    },
+    {
+      "year": 2021,
+      "size": 258,
+      "sum": 129,
+      "mean": 0.5
+    },
+    {
+      "year": 2022,
+      "size": 258,
+      "sum": 128,
+      "mean": 0.49612403100775193
+    },
+    {
+      "year": 2023,
+      "size": 257,
+      "sum": 123,
+      "mean": 0.4785992217898833
+    },
+    {
+      "year": 2024,
+      "size": 259,
+      "sum": 151,
+      "mean": 0.583011583011583
+    },
+    {
+      "year": 2025,
+      "size": 255,
+      "sum": 159,
+      "mean": 0.6235294117647059
+    }
+  ],
+  "versions": {
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "lightgbm": "4.7.0",
+    "pandas": "3.0.6",
+    "numpy": "2.5.4"
+  },
+  "comparisons": 44,
+  "bootstrap_draws": 5000
+}

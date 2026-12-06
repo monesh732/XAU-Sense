@@ -28,7 +28,6 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-import time
 from pathlib import Path
 
 import joblib
@@ -39,10 +38,10 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).parent))
 from preprocess.preprocess import (
     load_h1, h1_to_d1, build_features, model_ready,
-    walk_forward_splits, leakage_checks, TECH_FEATURES, EXT_FEATURES,
-    BACKTEST_COLS, HORIZON, add_external, EXT_AVAILABILITY_HOURS
+    walk_forward_splits, TECH_FEATURES, EXT_FEATURES,
+    HORIZON, add_external
 )
-from external_data import load_external_data, check_external_coverage, build_external_features
+from external_data import load_external_data, check_external_coverage
 
 # Model training imports
 sys.path.insert(0, str(Path(__file__).parent.parent / "models"))
@@ -427,5 +426,4 @@ def main():
 
 
 if __name__ == "__main__":
-    import time
     sys.exit(main())

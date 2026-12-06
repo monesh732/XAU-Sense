@@ -22,8 +22,8 @@ import joblib
 import numpy as np
 import pandas as pd
 from sklearn.calibration import CalibratedClassifierCV
-from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score, balanced_accuracy_score, roc_auc_score, log_loss, brier_score_loss
 )
@@ -34,8 +34,8 @@ from xgboost import XGBClassifier
 # Local imports
 sys.path.insert(0, str(Path(__file__).parent / "preprocess"))
 from preprocess import (
-    TECH_FEATURES, BACKTEST_COLS, HORIZON,
-    walk_forward_splits, fit_risk_thresholds, assign_risk_state, make_model
+    HORIZON,
+    walk_forward_splits, fit_risk_thresholds, assign_risk_state
 )
 
 # --------------------------------------------------------------------------- Constants
@@ -146,7 +146,6 @@ def block_bootstrap_mean(x: np.ndarray, block: int, B: int, seed: int = 0) -> tu
 def compute_metrics(y_true: np.ndarray, y_pred: np.ndarray, y_prob: np.ndarray,
                     benchmark_prob: np.ndarray | None = None) -> dict:
     """Comprehensive classification metrics."""
-    from scipy import stats
     m = {}
     m["n"] = int(len(y_true))
     m["accuracy"] = float(accuracy_score(y_true, y_pred))

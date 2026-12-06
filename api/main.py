@@ -169,7 +169,8 @@ def research_metrics():
     """Retrieve consolidated out-of-sample (OOS) metrics from Experiment A and B.
 
     Returns:
-        List of dicts containing accuracy, balanced accuracy, ROC-AUC, F1, and sample counts.
+        List of dicts containing accuracy, balanced accuracy, precision, recall,
+        ROC-AUC, F1, and sample counts.
     """
     rows = []
     for exp, f in (("A", ROOT / "out" / "d1_train_A" / "oos_metrics.csv"),
@@ -181,7 +182,7 @@ def research_metrics():
     if rows:
         allm = pd.concat(rows, ignore_index=True)
         return allm[["experiment", "model", "accuracy", "balanced_accuracy",
-                     "roc_auc", "f1", "n_samples"]].to_dict(orient="records")
+                     "precision", "recall", "roc_auc", "f1", "n_samples"]].to_dict(orient="records")
     return {"metrics": [], "note": "no model metrics available"}
 
 

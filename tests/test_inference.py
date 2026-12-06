@@ -27,10 +27,10 @@ def test_manifest_has_required_fields():
     assert man["risk_config"]["threshold_lo"] < man["risk_config"]["threshold_hi"]
 
 
-def test_predictor_loads_and_produces_structured_output():
+def test_predictor_loads_and_produces_structured_output(development_fixture_dir):
     from inference.predictor import FrozenPredictor
     p = FrozenPredictor(ROOT / "artifacts" / "frozen" / "v1")
-    resp = p.predict(ROOT / "data" / "XAUUSD_H1.csv", ext_dir=ROOT / "ext",
+    resp = p.predict(development_fixture_dir / "data" / "XAUUSD_H1.csv", ext_dir=ROOT / "ext",
                      equity=10000.0)
     d = resp.to_dict()
     for key in ["final_decision", "decision_reason", "p_up", "p_down", "risk_state",
@@ -38,6 +38,7 @@ def test_predictor_loads_and_produces_structured_output():
                 "feature_experiment", "risk_threshold_lo", "risk_threshold_hi"]:
         assert key in d, f"missing response field {key}"
     assert resp.final_decision in ("BUY", "SELL", "HOLD")
+    assert resp.data_close_utc == '2025-12-31T22:00:00+00:00'
     assert abs(resp.p_up + resp.p_down - 1.0) < 1e-9
     assert abs(resp.p_up - (1 - resp.p_down)) < 1e-9
 
